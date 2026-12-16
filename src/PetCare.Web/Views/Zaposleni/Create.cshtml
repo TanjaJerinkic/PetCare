@@ -1,0 +1,56 @@
+﻿
+@model PetCare.DAL.Entities.Zaposleni
+
+@{
+    ViewData["Title"] = "Dodavanje zaposlenog";
+}
+
+<div class="container mt-4">
+    <h2>Dodavanje novog zaposlenog</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Ime" class="form-label">Ime</label>
+            <input asp-for="Ime" class="form-control" />
+            <span asp-validation-for="Ime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Prezime" class="form-label">Prezime</label>
+            <input asp-for="Prezime" class="form-control" />
+            <span asp-validation-for="Prezime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" type="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Telefon" class="form-label">Telefon</label>
+            <input asp-for="Telefon" class="form-control" />
+            <span asp-validation-for="Telefon" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Specijalnost" class="form-label">Specijalnost</label>
+            <input asp-for="Specijalnost" class="form-control" placeholder="Frizer za pse, negovatelj..." />
+            <span asp-validation-for="Specijalnost" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Aktivan" class="form-check-input" />
+            <label asp-for="Aktivan" class="form-check-label">Zaposleni je aktivan</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+        <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

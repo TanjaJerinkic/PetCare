@@ -1,0 +1,28 @@
+﻿
+@model PetCare.DAL.Entities.Zaposleni
+
+@{
+    ViewData["Title"] = "Brisanje zaposlenog";
+}
+
+<div class="container mt-4">
+    <h2>Brisanje zaposlenog</h2>
+
+    <p>Da li ste sigurni da želite da obrišete ovog zaposlenog?</p>
+
+    <div class="card p-3 mb-3">
+        <p><strong>Ime:</strong> @Model.Ime</p>
+        <p><strong>Prezime:</strong> @Model.Prezime</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Telefon:</strong> @Model.Telefon</p>
+        <p><strong>Specijalnost:</strong> @Model.Specijalnost</p>
+        <p><strong>Status:</strong> @(Model.Aktivan ? "Aktivan" : "Neaktivan")</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.ZaposleniId" />
+
+        <button type="submit" class="btn btn-danger">Obriši</button>
+        <a asp-action="Index" class="btn btn-secondary">Odustani</a>
+    </form>
+</div>

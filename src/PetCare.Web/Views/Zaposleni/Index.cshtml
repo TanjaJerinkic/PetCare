@@ -1,0 +1,64 @@
+﻿
+@model List<PetCare.DAL.Entities.Zaposleni>
+
+@{
+    ViewData["Title"] = "Zaposleni";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pregled zaposlenih</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Dodaj zaposlenog
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ime</th>
+                    <th>Prezime</th>
+                    <th>Email</th>
+                    <th>Telefon</th>
+                    <th>Specijalnost</th>
+                    <th>Status</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var zaposleni in Model)
+                {
+                    <tr>
+                        <td>@zaposleni.Ime</td>
+                        <td>@zaposleni.Prezime</td>
+                        <td>@zaposleni.Email</td>
+                        <td>@zaposleni.Telefon</td>
+                        <td>@zaposleni.Specijalnost</td>
+                        <td>@(zaposleni.Aktivan ? "Aktivan" : "Neaktivan")</td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@zaposleni.ZaposleniId"
+                               class="btn btn-warning btn-sm">
+                                Izmeni
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@zaposleni.ZaposleniId"
+                               class="btn btn-danger btn-sm">
+                                Obriši
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Trenutno nema unetih zaposlenih.</p>
+    }
+</div>

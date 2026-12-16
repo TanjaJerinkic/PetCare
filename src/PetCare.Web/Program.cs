@@ -25,6 +25,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<PetCare.BLL.Interfaces.IKlijentService, PetCare.BLL.Services.KlijentService>();
 builder.Services.AddScoped<PetCare.BLL.Interfaces.ILjubimacService, PetCare.BLL.Services.LjubimacService>();
 builder.Services.AddScoped<PetCare.BLL.Interfaces.IUslugaService, PetCare.BLL.Services.UslugaService>();
+builder.Services.AddScoped<PetCare.BLL.Interfaces.IZaposleniService, PetCare.BLL.Services.ZaposleniService>();
 
 
 var app = builder.Build();
