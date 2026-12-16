@@ -1,8 +1,56 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@{
+    ViewData["Title"] = "Početna";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container py-5">
+    <div class="text-center">
+        <h1 class="display-3 fw-bold">Dobro došli u PetCare</h1>
+
+        <p class="lead mt-4">
+            Sistem za upravljanje pet salonima.
+        </p>
+
+        <p class="text-muted mt-3">
+            PetCare omogućava jednostavno upravljanje klijentima,
+            ljubimcima, zaposlenima, uslugama, terminima i plaćanjima.
+        </p>
+
+        <div class="mt-4">
+            <a asp-area="Identity"
+               asp-page="/Account/Login"
+               class="btn btn-primary btn-lg me-2">
+                Prijava
+            </a>
+
+            <a asp-area="Identity"
+               asp-page="/Account/Register"
+               class="btn btn-outline-primary btn-lg">
+                Registracija
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-5 g-4 text-center">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm p-3">
+                <h4>Klijenti i ljubimci</h4>
+                <p>Čuvanje podataka o klijentima i njihovim ljubimcima.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm p-3">
+                <h4>Termini i usluge</h4>
+                <p>Pregled i organizacija zakazanih termina i usluga.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm p-3">
+                <h4>Zaposleni</h4>
+                <p>Evidencija zaposlenih i njihovih aktivnosti.</p>
+            </div>
+        </div>
+    </div>
 </div>
