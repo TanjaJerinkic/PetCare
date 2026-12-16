@@ -1,7 +1,9 @@
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
+using PetCare.Web.Data.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,11 +17,16 @@ builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<PetCareDbContext>();
 
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    await IdentitySeed.InitializeAsync(scope.ServiceProvider);
+}
 
 if (app.Environment.IsDevelopment())
 {
