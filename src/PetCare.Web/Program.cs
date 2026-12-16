@@ -23,8 +23,9 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<PetCare.BLL.Interfaces.IKlijentService, PetCare.BLL.Services.KlijentService>();
-
 builder.Services.AddScoped<PetCare.BLL.Interfaces.ILjubimacService, PetCare.BLL.Services.LjubimacService>();
+builder.Services.AddScoped<PetCare.BLL.Interfaces.IUslugaService, PetCare.BLL.Services.UslugaService>();
+
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())

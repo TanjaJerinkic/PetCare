@@ -1,0 +1,50 @@
+﻿
+@model PetCare.DAL.Entities.Usluga
+
+@{
+    ViewData["Title"] = "Dodavanje usluge";
+}
+
+<div class="container mt-4">
+    <h2>Dodavanje nove usluge</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Naziv" class="form-label">Naziv usluge</label>
+            <input asp-for="Naziv" class="form-control" />
+            <span asp-validation-for="Naziv" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Opis" class="form-label">Opis</label>
+            <textarea asp-for="Opis" class="form-control"></textarea>
+            <span asp-validation-for="Opis" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Cena" class="form-label">Cena (RSD)</label>
+            <input asp-for="Cena" type="number" step="0.01" min="0" class="form-control" />
+            <span asp-validation-for="Cena" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TrajanjeUMinutima" class="form-label">Trajanje (minuti)</label>
+            <input asp-for="TrajanjeUMinutima" type="number" min="1" class="form-control" />
+            <span asp-validation-for="TrajanjeUMinutima" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Aktivna" class="form-check-input" />
+            <label asp-for="Aktivna" class="form-check-label">Usluga je aktivna</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+        <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
