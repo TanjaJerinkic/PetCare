@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/PetCare.BLL/PetCare.BLL.csproj" />
+  <Project Path="src/PetCare.DAL/PetCare.DAL.csproj" />
+  <Project Path="src/PetCare.Web/PetCare.Web.csproj" />
+</Solution>

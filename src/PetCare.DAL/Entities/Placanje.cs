@@ -1,0 +1,15 @@
+﻿using System;
+
+namespace PetCare.DAL.Entities
+{
+    public class Placanje
+    {
+        public int PlacanjeId { get; set; }
+        public decimal Iznos { get; set; }
+        public DateTime DatumPlacanja { get; set; }
+        public string NacinPlacanja { get; set; } = string.Empty;
+        public string Status { get; set; } = "Na čekanju";
+        public int TerminId { get; set; }
+        public Termin Termin { get; set; } = null!;
+    }
+}
