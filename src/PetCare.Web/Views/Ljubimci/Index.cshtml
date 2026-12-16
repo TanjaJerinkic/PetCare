@@ -1,0 +1,66 @@
+﻿@model List<PetCare.DAL.Entities.Ljubimac>
+
+@{
+    ViewData["Title"] = "Ljubimci";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pregled ljubimaca</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Dodaj ljubimca
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ime</th>
+                    <th>Vrsta</th>
+                    <th>Rasa</th>
+                    <th>Starost</th>
+                    <th>Pol</th>
+                    <th>Vlasnik</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var ljubimac in Model)
+                {
+                    <tr>
+                        <td>@ljubimac.Ime</td>
+                        <td>@ljubimac.Vrsta</td>
+                        <td>@ljubimac.Rasa</td>
+                        <td>@ljubimac.Starost</td>
+                        <td>@ljubimac.Pol</td>
+                        <td>
+                            @ljubimac.Klijent?.Ime
+                            @ljubimac.Klijent?.Prezime
+                        </td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@ljubimac.LjubimacId"
+                               class="btn btn-warning btn-sm">
+                                Izmeni
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@ljubimac.LjubimacId"
+                               class="btn btn-danger btn-sm">
+                                Obriši
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Trenutno nema unetih ljubimaca.</p>
+    }
+</div>

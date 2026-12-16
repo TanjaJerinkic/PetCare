@@ -1,0 +1,27 @@
+﻿@model PetCare.DAL.Entities.Ljubimac
+
+@{
+    ViewData["Title"] = "Brisanje ljubimca";
+}
+
+<div class="container mt-4">
+    <h2>Brisanje ljubimca</h2>
+
+    <p>Da li ste sigurni da želite da obrišete ovog ljubimca?</p>
+
+    <div class="card p-3 mb-3">
+        <p><strong>Ime:</strong> @Model.Ime</p>
+        <p><strong>Vrsta:</strong> @Model.Vrsta</p>
+        <p><strong>Rasa:</strong> @Model.Rasa</p>
+        <p><strong>Starost:</strong> @Model.Starost</p>
+        <p><strong>Pol:</strong> @Model.Pol</p>
+        <p><strong>Vlasnik:</strong> @Model.Klijent?.Ime @Model.Klijent?.Prezime</p>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.LjubimacId" />
+
+        <button type="submit" class="btn btn-danger">Obriši</button>
+        <a asp-action="Index" class="btn btn-secondary">Odustani</a>
+    </form>
+</div>

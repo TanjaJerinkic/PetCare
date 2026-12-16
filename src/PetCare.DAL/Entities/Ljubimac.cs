@@ -10,6 +10,6 @@
         public string Pol { get; set; } = string.Empty;
         public string Napomena { get; set; } = string.Empty;
         public int KlijentId { get; set; }
-        public Klijent Klijent { get; set; } = null!;
+        public Klijent? Klijent { get; set; }
     }
 }
