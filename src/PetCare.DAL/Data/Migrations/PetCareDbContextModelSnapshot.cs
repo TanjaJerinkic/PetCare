@@ -244,6 +244,9 @@ namespace PetCare.DAL.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -261,6 +264,8 @@ namespace PetCare.DAL.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("KlijentId");
+
+                    b.HasIndex("ApplicationUserId");
 
                     b.ToTable("Klijenti");
                 });
@@ -447,6 +452,9 @@ namespace PetCare.DAL.Data.Migrations
                     b.Property<bool>("Aktivan")
                         .HasColumnType("bit");
 
+                    b.Property<string>("ApplicationUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -468,6 +476,8 @@ namespace PetCare.DAL.Data.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ZaposleniId");
+
+                    b.HasIndex("ApplicationUserId");
 
                     b.ToTable("Zaposleni");
                 });
@@ -521,6 +531,15 @@ namespace PetCare.DAL.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("PetCare.DAL.Entities.Klijent", b =>
+                {
+                    b.HasOne("PetCare.DAL.Entities.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicationUserId");
+
+                    b.Navigation("ApplicationUser");
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Ljubimac", b =>
@@ -581,6 +600,15 @@ namespace PetCare.DAL.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Termin");
+                });
+
+            modelBuilder.Entity("PetCare.DAL.Entities.Zaposleni", b =>
+                {
+                    b.HasOne("PetCare.DAL.Entities.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicationUserId");
+
+                    b.Navigation("ApplicationUser");
                 });
 #pragma warning restore 612, 618
         }

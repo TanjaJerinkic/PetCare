@@ -1,4 +1,5 @@
-﻿namespace PetCare.DAL.Entities
+﻿
+namespace PetCare.DAL.Entities
 {
     public class Zaposleni
     {
@@ -9,5 +10,7 @@
         public string Telefon { get; set; } = string.Empty;
         public string Specijalnost { get; set; } = string.Empty;
         public bool Aktivan { get; set; } = true;
+        public string? ApplicationUserId { get; set; }
+        public ApplicationUser? ApplicationUser { get; set; }
     }
 }

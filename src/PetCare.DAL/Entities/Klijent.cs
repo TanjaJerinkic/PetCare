@@ -1,4 +1,5 @@
-﻿namespace PetCare.DAL.Entities
+﻿
+namespace PetCare.DAL.Entities
 {
     public class Klijent
     {
@@ -8,5 +9,7 @@
         public string Email { get; set; } = string.Empty;
         public string Telefon { get; set; } = string.Empty;
         public string Adresa { get; set; } = string.Empty;
+        public string? ApplicationUserId { get; set; }
+        public ApplicationUser? ApplicationUser { get; set; }
     }
 }
