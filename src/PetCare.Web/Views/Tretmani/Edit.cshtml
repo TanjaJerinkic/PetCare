@@ -1,0 +1,59 @@
+﻿@model PetCare.DAL.Entities.Tretman
+
+@{
+    ViewData["Title"] = "Izmena tretmana";
+}
+
+<div class="container mt-4">
+    <h2>Izmena tretmana</h2>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="TretmanId" />
+
+                <div class="mb-3">
+                    <label asp-for="TerminId" class="form-label">Termin</label>
+                    <select asp-for="TerminId"
+                            asp-items="ViewBag.Termini"
+                            class="form-select">
+                        <option value="">Izaberite termin</option>
+                    </select>
+                    <span asp-validation-for="TerminId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DatumTretmana" class="form-label">Datum tretmana</label>
+                    <input asp-for="DatumTretmana"
+                           type="date"
+                           class="form-control" />
+                    <span asp-validation-for="DatumTretmana" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Opis" class="form-label">Opis tretmana</label>
+                    <textarea asp-for="Opis"
+                              class="form-control"
+                              rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Napomena" class="form-label">Napomena</label>
+                    <textarea asp-for="Napomena"
+                              class="form-control"
+                              rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Sačuvaj izmene
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Nazad
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

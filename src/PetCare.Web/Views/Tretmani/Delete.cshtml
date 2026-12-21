@@ -1,0 +1,48 @@
+﻿@model PetCare.DAL.Entities.Tretman
+
+@{
+    ViewData["Title"] = "Brisanje tretmana";
+}
+
+<div class="container mt-4">
+    <h2>Brisanje tretmana</h2>
+
+    <div class="alert alert-warning mt-3">
+        Da li ste sigurni da želite da obrišete ovaj tretman?
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Datum tretmana:</dt>
+        <dd class="col-sm-9">
+            @Model.DatumTretmana.ToString("dd.MM.yyyy.")
+        </dd>
+
+        <dt class="col-sm-3">Ljubimac:</dt>
+        <dd class="col-sm-9">
+            @Model.Termin?.Ljubimac?.Ime
+        </dd>
+
+        <dt class="col-sm-3">Usluga:</dt>
+        <dd class="col-sm-9">
+            @Model.Termin?.Usluga?.Naziv
+        </dd>
+
+        <dt class="col-sm-3">Opis:</dt>
+        <dd class="col-sm-9">@Model.Opis</dd>
+
+        <dt class="col-sm-3">Napomena:</dt>
+        <dd class="col-sm-9">@Model.Napomena</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="TretmanId" />
+
+        <button type="submit" class="btn btn-danger">
+            Obriši tretman
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Odustani
+        </a>
+    </form>
+</div>

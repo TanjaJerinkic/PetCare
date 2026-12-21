@@ -27,7 +27,7 @@ builder.Services.AddScoped<PetCare.BLL.Interfaces.ILjubimacService, PetCare.BLL.
 builder.Services.AddScoped<PetCare.BLL.Interfaces.IUslugaService, PetCare.BLL.Services.UslugaService>();
 builder.Services.AddScoped<PetCare.BLL.Interfaces.IZaposleniService, PetCare.BLL.Services.ZaposleniService>();
 builder.Services.AddScoped<PetCare.BLL.Interfaces.ITerminService, PetCare.BLL.Services.TerminService>();
-
+builder.Services.AddScoped<PetCare.BLL.Interfaces.ITretmanService, PetCare.BLL.Services.TretmanService>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())

@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 
 namespace PetCare.DAL.Entities
 {
@@ -9,6 +10,6 @@ namespace PetCare.DAL.Entities
         public string Napomena { get; set; } = string.Empty;
         public DateTime DatumTretmana { get; set; }
         public int TerminId { get; set; }
-        public Termin Termin { get; set; } = null!;
+        public Termin? Termin { get; set; }
     }
 }

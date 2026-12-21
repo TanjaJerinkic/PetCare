@@ -1,0 +1,61 @@
+﻿@model List<PetCare.DAL.Entities.Tretman>
+
+@{
+    ViewData["Title"] = "Tretmani";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pregled tretmana</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Dodaj tretman
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Datum tretmana</th>
+                    <th>Ljubimac</th>
+                    <th>Usluga</th>
+                    <th>Opis</th>
+                    <th>Napomena</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var tretman in Model)
+                {
+                    <tr>
+                        <td>@tretman.DatumTretmana.ToString("dd.MM.yyyy.")</td>
+                        <td>@tretman.Termin?.Ljubimac?.Ime</td>
+                        <td>@tretman.Termin?.Usluga?.Naziv</td>
+                        <td>@tretman.Opis</td>
+                        <td>@tretman.Napomena</td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@tretman.TretmanId"
+                               class="btn btn-warning btn-sm">
+                                Izmeni
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@tretman.TretmanId"
+                               class="btn btn-danger btn-sm">
+                                Obriši
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Trenutno nema evidentiranih tretmana.</p>
+    }
+</div>
