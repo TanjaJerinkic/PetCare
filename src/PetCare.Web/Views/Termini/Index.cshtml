@@ -1,0 +1,69 @@
+﻿@model List<PetCare.DAL.Entities.Termin>
+
+@{
+    ViewData["Title"] = "Termini";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Pregled termina</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Zakaži termin
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Datum i vreme</th>
+                    <th>Ljubimac</th>
+                    <th>Vlasnik</th>
+                    <th>Usluga</th>
+                    <th>Zaposleni</th>
+                    <th>Status</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var termin in Model)
+                {
+                    <tr>
+                        <td>@termin.DatumVreme.ToString("dd.MM.yyyy. HH:mm")</td>
+                        <td>@termin.Ljubimac?.Ime</td>
+                        <td>
+                            @termin.Ljubimac?.Klijent?.Ime
+                            @termin.Ljubimac?.Klijent?.Prezime
+                        </td>
+                        <td>@termin.Usluga?.Naziv</td>
+                        <td>
+                            @termin.Zaposleni?.Ime
+                            @termin.Zaposleni?.Prezime
+                        </td>
+                        <td>@termin.Status</td>
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@termin.TerminId"
+                               class="btn btn-warning btn-sm">
+                                Izmeni
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@termin.TerminId"
+                               class="btn btn-danger btn-sm">
+                                Obriši
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Trenutno nema zakazanih termina.</p>
+    }
+</div>

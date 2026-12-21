@@ -1,0 +1,66 @@
+﻿@model PetCare.DAL.Entities.Termin
+
+@{
+    ViewData["Title"] = "Zakazivanje termina";
+}
+
+<div class="container mt-4">
+    <h2>Zakazivanje termina</h2>
+
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="DatumVreme" class="form-label">Datum i vreme</label>
+                    <input asp-for="DatumVreme" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="DatumVreme" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ljubimac</label>
+                    <select asp-for="LjubimacId" asp-items="ViewBag.Ljubimci" class="form-select">
+                        <option value="">Izaberite ljubimca</option>
+                    </select>
+                    <span asp-validation-for="LjubimacId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Usluga</label>
+                    <select asp-for="UslugaId" asp-items="ViewBag.Usluge" class="form-select">
+                        <option value="">Izaberite uslugu</option>
+                    </select>
+                    <span asp-validation-for="UslugaId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Zaposleni</label>
+                    <select asp-for="ZaposleniId" asp-items="ViewBag.Zaposleni" class="form-select">
+                        <option value="">Izaberite zaposlenog</option>
+                    </select>
+                    <span asp-validation-for="ZaposleniId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Status" class="form-label">Status</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Zakazan">Zakazan</option>
+                        <option value="Potvrđen">Potvrđen</option>
+                        <option value="Završen">Završen</option>
+                        <option value="Otkazan">Otkazan</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Napomena" class="form-label">Napomena</label>
+                    <textarea asp-for="Napomena" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sačuvaj termin</button>
+                <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+            </form>
+        </div>
+    </div>
+</div>

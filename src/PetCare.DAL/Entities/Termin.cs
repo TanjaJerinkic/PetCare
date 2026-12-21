@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 
 namespace PetCare.DAL.Entities
 {
@@ -9,10 +10,10 @@ namespace PetCare.DAL.Entities
         public string Status { get; set; } = "Zakazan";
         public string Napomena { get; set; } = string.Empty;
         public int LjubimacId { get; set; }
-        public Ljubimac Ljubimac { get; set; } = null!;
+        public Ljubimac? Ljubimac { get; set; }
         public int UslugaId { get; set; }
-        public Usluga Usluga { get; set; } = null!;
+        public Usluga? Usluga { get; set; }
         public int ZaposleniId { get; set; }
-        public Zaposleni Zaposleni { get; set; } = null!;
+        public Zaposleni? Zaposleni { get; set; }
     }
 }
