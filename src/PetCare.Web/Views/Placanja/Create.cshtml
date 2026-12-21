@@ -1,0 +1,60 @@
+﻿@model PetCare.DAL.Entities.Placanje
+
+@{
+    ViewData["Title"] = "Dodavanje plaćanja";
+}
+
+<h1>Dodavanje plaćanja</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="TerminId" class="control-label">Termin</label>
+        <select asp-for="TerminId" class="form-control"
+                asp-items="ViewBag.TerminId">
+            <option value="">-- Izaberite termin --</option>
+        </select>
+        <span asp-validation-for="TerminId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Iznos" class="control-label">Iznos (RSD)</label>
+        <input asp-for="Iznos" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Iznos" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="DatumPlacanja" class="control-label">Datum plaćanja</label>
+        <input asp-for="DatumPlacanja" class="form-control" type="date" />
+        <span asp-validation-for="DatumPlacanja" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="NacinPlacanja" class="control-label">Način plaćanja</label>
+        <select asp-for="NacinPlacanja" class="form-control">
+            <option value="">-- Izaberite način plaćanja --</option>
+            <option value="Gotovina">Gotovina</option>
+            <option value="Kartica">Kartica</option>
+            <option value="Uplata na račun">Uplata na račun</option>
+        </select>
+        <span asp-validation-for="NacinPlacanja" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Status" class="control-label">Status</label>
+        <select asp-for="Status" class="form-control">
+            <option value="Na čekanju">Na čekanju</option>
+            <option value="Plaćeno">Plaćeno</option>
+            <option value="Otkazano">Otkazano</option>
+        </select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

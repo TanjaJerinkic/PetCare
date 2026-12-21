@@ -1,0 +1,46 @@
+﻿@model IEnumerable<PetCare.DAL.Entities.Placanje>
+
+@{
+    ViewData["Title"] = "Pregled plaćanja";
+}
+
+<h1>Pregled plaćanja</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Dodaj plaćanje</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Termin</th>
+            <th>Iznos</th>
+            <th>Datum plaćanja</th>
+            <th>Način plaćanja</th>
+            <th>Status</th>
+            <th>Akcije</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var placanje in Model)
+        {
+            <tr>
+                <td>
+                    @(placanje.Termin?.Ljubimac?.Ime ?? "Nije dostupno")
+                    -
+                    @(placanje.Termin?.Usluga?.Naziv ?? "Nije dostupno")
+                </td>
+                <td>@placanje.Iznos.ToString("N2") RSD</td>
+                <td>@placanje.DatumPlacanja.ToString("dd.MM.yyyy.")</td>
+                <td>@placanje.NacinPlacanja</td>
+                <td>@placanje.Status</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@placanje.PlacanjeId"
+                       class="btn btn-warning btn-sm">Izmeni</a>
+                    <a asp-action="Delete" asp-route-id="@placanje.PlacanjeId"
+                       class="btn btn-danger btn-sm">Obriši</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

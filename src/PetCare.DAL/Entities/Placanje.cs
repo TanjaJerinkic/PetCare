@@ -10,6 +10,6 @@ namespace PetCare.DAL.Entities
         public string NacinPlacanja { get; set; } = string.Empty;
         public string Status { get; set; } = "Na čekanju";
         public int TerminId { get; set; }
-        public Termin Termin { get; set; } = null!;
+        public Termin? Termin { get; set; }
     }
 }
