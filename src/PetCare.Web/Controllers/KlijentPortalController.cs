@@ -144,7 +144,10 @@ namespace PetCare.Web.Controllers
 
             await PopuniListeAsync(klijent.KlijentId);
 
-            return View(new ZakaziTerminViewModel());
+            return View(new ZakaziTerminViewModel
+            {
+                DatumVreme = DateTime.Today.AddDays(1).AddHours(12)
+            });
         }
 
         // Cuvanje zakazanog termina
