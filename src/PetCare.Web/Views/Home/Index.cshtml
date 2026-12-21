@@ -1,10 +1,9 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Početna";
 }
 
 <div class="container py-5">
-    <div class="text-center">
+    <div class="text-center mb-5">
         <h1 class="display-3 fw-bold">Dobro došli u PetCare</h1>
 
         <p class="lead mt-4">
@@ -13,44 +12,95 @@
 
         <p class="text-muted mt-3">
             PetCare omogućava jednostavno upravljanje klijentima,
-            ljubimcima, zaposlenima, uslugama, terminima i plaćanjima.
+            ljubimcima, zaposlenima, uslugama, terminima,
+            tretmanima i plaćanjima.
         </p>
 
-        <div class="mt-4">
-            <a asp-area="Identity"
-               asp-page="/Account/Login"
-               class="btn btn-primary btn-lg me-2">
-                Prijava
-            </a>
+        @if (!User.Identity!.IsAuthenticated)
+        {
+            <div class="mt-4">
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="btn btn-primary btn-lg me-2">
+                    Prijava
+                </a>
 
-            <a asp-area="Identity"
-               asp-page="/Account/Register"
-               class="btn btn-outline-primary btn-lg">
-                Registracija
-            </a>
-        </div>
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-outline-primary btn-lg">
+                    Registracija
+                </a>
+            </div>
+        }
     </div>
 
-    <div class="row mt-5 g-4 text-center">
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm p-3">
-                <h4>Klijenti i ljubimci</h4>
-                <p>Čuvanje podataka o klijentima i njihovim ljubimcima.</p>
-            </div>
-        </div>
+    @if (User.IsInRole("Administrator"))
+    {
+        <h2 class="text-center mb-4">Upravljanje sistemom</h2>
 
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm p-3">
-                <h4>Termini i usluge</h4>
-                <p>Pregled i organizacija zakazanih termina i usluga.</p>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Klijenti</h4>
+                    <p>Pregled i upravljanje podacima o klijentima.</p>
+                    <a asp-controller="Klijenti" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm p-3">
-                <h4>Zaposleni</h4>
-                <p>Evidencija zaposlenih i njihovih aktivnosti.</p>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Ljubimci</h4>
+                    <p>Evidencija ljubimaca i njihovih vlasnika.</p>
+                    <a asp-controller="Ljubimci" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Usluge</h4>
+                    <p>Pregled i upravljanje uslugama i cenama.</p>
+                    <a asp-controller="Usluge" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Zaposleni</h4>
+                    <p>Evidencija zaposlenih u pet salonu.</p>
+                    <a asp-controller="Zaposleni" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Termini</h4>
+                    <p>Pregled i organizacija zakazanih termina.</p>
+                    <a asp-controller="Termini" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Tretmani</h4>
+                    <p>Evidencija obavljenih tretmana.</p>
+                    <a asp-controller="Tretmani" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm p-3">
+                    <h4>Plaćanja</h4>
+                    <p>Pregled i evidencija uplata.</p>
+                    <a asp-controller="Placanja" asp-action="Index"
+                       class="btn btn-primary mt-auto">Otvori modul</a>
+                </div>
             </div>
         </div>
-    </div>
+    }
 </div>
