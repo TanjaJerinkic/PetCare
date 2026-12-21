@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -49,6 +50,23 @@ namespace PetCare.BLL.Services
                 _context.Ljubimci.Remove(ljubimac);
                 await _context.SaveChangesAsync();
             }
+        }
+
+        // Prikaz samo ljubimaca izabranog klijenta
+        public async Task<List<Ljubimac>> GetByKlijentIdAsync(int klijentId)
+        {
+            return await _context.Ljubimci
+                .Where(l => l.KlijentId == klijentId)
+                .ToListAsync();
+        }
+
+        // Dodavanje ljubimca za konkretnog klijenta
+        public async Task AddForKlijentAsync(Ljubimac ljubimac, int klijentId)
+        {
+            ljubimac.KlijentId = klijentId;
+
+            _context.Ljubimci.Add(ljubimac);
+            await _context.SaveChangesAsync();
         }
     }
 }

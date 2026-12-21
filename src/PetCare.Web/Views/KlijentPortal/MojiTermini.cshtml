@@ -1,0 +1,59 @@
+﻿@model List<PetCare.DAL.Entities.Termin>
+
+@{
+    ViewData["Title"] = "Moji termini";
+}
+
+<div class="container mt-4">
+    <h2>Moji termini</h2>
+    <p>Ovde možete pregledati sve termine koje ste zakazali za svoje ljubimce.</p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Trenutno nemate zakazanih termina.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Datum i vreme</th>
+                        <th>Ljubimac</th>
+                        <th>Usluga</th>
+                        <th>Zaposleni</th>
+                        <th>Status</th>
+                        <th>Napomena</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var termin in Model)
+                    {
+                        <tr>
+                            <td>@termin.DatumVreme.ToString("dd.MM.yyyy. HH:mm")</td>
+                            <td>@(termin.Ljubimac?.Ime ?? "Nije dostupno")</td>
+                            <td>@(termin.Usluga?.Naziv ?? "Nije dostupno")</td>
+                            <td>
+                                @(termin.Zaposleni == null
+                                    ? "Nije dostupno"
+                                    : termin.Zaposleni.Ime + " " + termin.Zaposleni.Prezime)
+                            </td>
+                            <td>@termin.Status</td>
+                            <td>@termin.Napomena</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-action="ZakaziTermin" class="btn btn-primary">
+        Zakaži novi termin
+    </a>
+
+    <a asp-action="Usluge" class="btn btn-secondary">
+        Pregled usluga
+    </a>
+</div>

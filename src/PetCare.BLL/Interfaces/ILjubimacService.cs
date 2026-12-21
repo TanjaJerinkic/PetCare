@@ -1,4 +1,5 @@
-﻿using PetCare.DAL.Entities;
+﻿
+using PetCare.DAL.Entities;
 
 namespace PetCare.BLL.Interfaces
 {
@@ -9,5 +10,8 @@ namespace PetCare.BLL.Interfaces
         Task AddAsync(Ljubimac ljubimac);
         Task UpdateAsync(Ljubimac ljubimac);
         Task DeleteAsync(int id);
+
+        Task<List<Ljubimac>> GetByKlijentIdAsync(int klijentId);
+        Task AddForKlijentAsync(Ljubimac ljubimac, int klijentId);
     }
 }

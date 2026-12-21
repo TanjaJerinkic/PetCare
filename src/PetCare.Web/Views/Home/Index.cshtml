@@ -3,6 +3,7 @@
 }
 
 <div class="container py-5">
+
     <div class="text-center mb-5">
         <h1 class="display-3 fw-bold">Dobro došli u PetCare</h1>
 
@@ -39,6 +40,7 @@
         <h2 class="text-center mb-4">Upravljanje sistemom</h2>
 
         <div class="row g-4">
+
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm p-3">
                     <h4>Klijenti</h4>
@@ -101,6 +103,68 @@
                        class="btn btn-primary mt-auto">Otvori modul</a>
                 </div>
             </div>
+
+        </div>
+    }
+
+    @if (User.IsInRole("Klijent"))
+    {
+        <h2 class="text-center mb-4">Moj PetCare nalog</h2>
+
+        <p class="text-center text-muted mb-4">
+            Ovde možete upravljati svojim ljubimcima i terminima.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-4">
+                    <h4>Moji ljubimci</h4>
+                    <p>Dodajte ljubimce i pregledajte njihove podatke.</p>
+                    <a asp-controller="KlijentPortal"
+                       asp-action="MojiLjubimci"
+                       class="btn btn-primary mt-auto">
+                        Moji ljubimci
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-4">
+                    <h4>Pregled usluga</h4>
+                    <p>Pogledajte dostupne usluge i njihove cene.</p>
+                    <a asp-controller="KlijentPortal"
+                       asp-action="Usluge"
+                       class="btn btn-primary mt-auto">
+                        Pogledaj usluge
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-4">
+                    <h4>Zakaži termin</h4>
+                    <p>Izaberite ljubimca, uslugu i željeni termin.</p>
+                    <a asp-controller="KlijentPortal"
+                       asp-action="ZakaziTermin"
+                       class="btn btn-primary mt-auto">
+                        Zakaži termin
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-4">
+                    <h4>Moji termini</h4>
+                    <p>Pregledajte svoje zakazane termine.</p>
+                    <a asp-controller="KlijentPortal"
+                       asp-action="MojiTermini"
+                       class="btn btn-primary mt-auto">
+                        Moji termini
+                    </a>
+                </div>
+            </div>
+
         </div>
     }
 </div>

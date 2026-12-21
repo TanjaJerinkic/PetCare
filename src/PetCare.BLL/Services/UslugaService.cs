@@ -47,5 +47,13 @@ namespace PetCare.BLL.Services
                 await _context.SaveChangesAsync();
             }
         }
+
+        // Vraca samo aktivne usluge
+        public async Task<List<Usluga>> GetAktivneAsync()
+        {
+            return await _context.Usluge
+                .Where(u => u.Aktivna)
+                .ToListAsync();
+        }
     }
 }

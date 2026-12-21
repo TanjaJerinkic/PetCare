@@ -1,0 +1,68 @@
+﻿@model PetCare.Web.ViewModels.DodajLjubimcaViewModel
+
+@{
+    ViewData["Title"] = "Dodaj ljubimca";
+}
+
+<div class="container mt-4">
+    <h2>Dodaj novog ljubimca</h2>
+    <p>Unesite podatke o svom ljubimcu.</p>
+
+    <form asp-action="DodajLjubimca" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Ime" class="form-label"></label>
+            <input asp-for="Ime" class="form-control" />
+            <span asp-validation-for="Ime" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Vrsta" class="form-label"></label>
+            <input asp-for="Vrsta" class="form-control" placeholder="Npr. Pas, Mačka..." />
+            <span asp-validation-for="Vrsta" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rasa" class="form-label"></label>
+            <input asp-for="Rasa" class="form-control" />
+            <span asp-validation-for="Rasa" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Starost" class="form-label"></label>
+            <input asp-for="Starost" type="number" class="form-control" min="0" max="100" />
+            <span asp-validation-for="Starost" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Pol" class="form-label"></label>
+            <select asp-for="Pol" class="form-select">
+                <option value="">Izaberite pol</option>
+                <option value="Mužjak">Mužjak</option>
+                <option value="Ženka">Ženka</option>
+            </select>
+            <span asp-validation-for="Pol" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Napomena" class="form-label"></label>
+            <textarea asp-for="Napomena" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Napomena" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Sačuvaj ljubimca
+        </button>
+
+        <a asp-action="MojiLjubimci" class="btn btn-secondary">
+            Nazad
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

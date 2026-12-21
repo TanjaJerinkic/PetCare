@@ -3,7 +3,9 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 using PetCare.DAL.Entities;
+using PetCare.DAL.Data;
 
 namespace PetCare.Web.Areas.Identity.Pages.Account
 {
@@ -12,15 +14,18 @@ namespace PetCare.Web.Areas.Identity.Pages.Account
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly PetCareDbContext _context;
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            RoleManager<IdentityRole> roleManager)
+            RoleManager<IdentityRole> roleManager,
+            PetCareDbContext context)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _roleManager = roleManager;
+            _context = context;
         }
 
         [BindProperty]
@@ -69,12 +74,14 @@ namespace PetCare.Web.Areas.Identity.Pages.Account
             if (!ModelState.IsValid)
                 return Page();
 
+            var email = Input.Email.Trim();
+
             var user = new ApplicationUser
             {
-                UserName = Input.Email,
-                Email = Input.Email,
-                Ime = Input.Ime,
-                Prezime = Input.Prezime
+                UserName = email,
+                Email = email,
+                Ime = Input.Ime.Trim(),
+                Prezime = Input.Prezime.Trim()
             };
 
             var result = await _userManager.CreateAsync(user, Input.Password);
@@ -89,7 +96,17 @@ namespace PetCare.Web.Areas.Identity.Pages.Account
 
             if (!await _roleManager.RoleExistsAsync("Klijent"))
             {
-                await _roleManager.CreateAsync(new IdentityRole("Klijent"));
+                var roleCreation = await _roleManager.CreateAsync(
+                    new IdentityRole("Klijent"));
+
+                if (!roleCreation.Succeeded)
+                {
+                    foreach (var error in roleCreation.Errors)
+                        ModelState.AddModelError(string.Empty, error.Description);
+
+                    await _userManager.DeleteAsync(user);
+                    return Page();
+                }
             }
 
             var roleResult = await _userManager.AddToRoleAsync(user, "Klijent");
@@ -99,7 +116,41 @@ namespace PetCare.Web.Areas.Identity.Pages.Account
                 foreach (var error in roleResult.Errors)
                     ModelState.AddModelError(string.Empty, error.Description);
 
+                await _userManager.DeleteAsync(user);
                 return Page();
+            }
+
+            var postojeciKlijent = await _context.Klijenti
+                .FirstOrDefaultAsync(k => k.ApplicationUserId == user.Id);
+
+            if (postojeciKlijent == null)
+            {
+                var klijent = new Klijent
+                {
+                    Ime = user.Ime,
+                    Prezime = user.Prezime,
+                    Email = email,
+                    Telefon = string.Empty,
+                    Adresa = string.Empty,
+                    ApplicationUserId = user.Id
+                };
+
+                _context.Klijenti.Add(klijent);
+
+                try
+                {
+                    await _context.SaveChangesAsync();
+                }
+                catch (Exception)
+                {
+                    await _userManager.DeleteAsync(user);
+
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "Došlo je do greške prilikom čuvanja podataka klijenta.");
+
+                    return Page();
+                }
             }
 
             await _signInManager.SignInAsync(user, isPersistent: false);

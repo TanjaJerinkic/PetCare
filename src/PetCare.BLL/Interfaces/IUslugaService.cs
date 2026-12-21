@@ -10,5 +10,7 @@ namespace PetCare.BLL.Interfaces
         Task AddAsync(Usluga usluga);
         Task UpdateAsync(Usluga usluga);
         Task DeleteAsync(int id);
+
+        Task<List<Usluga>> GetAktivneAsync();
     }
 }

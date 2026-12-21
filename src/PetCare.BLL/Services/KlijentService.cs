@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -45,6 +46,13 @@ namespace PetCare.BLL.Services
                 _context.Klijenti.Remove(klijent);
                 await _context.SaveChangesAsync();
             }
+        }
+
+        // Pronalazi klijenta na osnovu njegovog korisnickog naloga
+        public async Task<Klijent?> GetByApplicationUserIdAsync(string applicationUserId)
+        {
+            return await _context.Klijenti
+                .FirstOrDefaultAsync(k => k.ApplicationUserId == applicationUserId);
         }
     }
 }

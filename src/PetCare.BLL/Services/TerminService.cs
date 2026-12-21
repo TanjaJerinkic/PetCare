@@ -57,5 +57,18 @@ namespace PetCare.BLL.Services
                 await _context.SaveChangesAsync();
             }
         }
+
+        // Prikaz termina koji pripadaju ljubimcima odredjenog klijenta
+        public async Task<List<Termin>> GetByKlijentIdAsync(int klijentId)
+        {
+            return await _context.Termini
+                .Include(t => t.Ljubimac)
+                .Include(t => t.Usluga)
+                .Include(t => t.Zaposleni)
+                .Where(t => t.Ljubimac != null &&
+                            t.Ljubimac.KlijentId == klijentId)
+                .OrderBy(t => t.DatumVreme)
+                .ToListAsync();
+        }
     }
 }

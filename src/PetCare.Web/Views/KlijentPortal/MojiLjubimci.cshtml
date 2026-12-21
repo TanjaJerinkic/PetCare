@@ -1,0 +1,49 @@
+﻿@model List<PetCare.DAL.Entities.Ljubimac>
+
+@{
+    ViewData["Title"] = "Moji ljubimci";
+}
+
+<div class="container mt-4">
+    <h2>Moji ljubimci</h2>
+    <p>Ovde možete pregledati svoje registrovane ljubimce.</p>
+
+    <a asp-action="DodajLjubimca" class="btn btn-primary mb-3">
+        Dodaj ljubimca
+    </a>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Trenutno nemate registrovanih ljubimaca.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Ime</th>
+                    <th>Vrsta</th>
+                    <th>Rasa</th>
+                    <th>Starost</th>
+                    <th>Pol</th>
+                    <th>Napomena</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ljubimac in Model)
+                {
+                    <tr>
+                        <td>@ljubimac.Ime</td>
+                        <td>@ljubimac.Vrsta</td>
+                        <td>@ljubimac.Rasa</td>
+                        <td>@ljubimac.Starost</td>
+                        <td>@ljubimac.Pol</td>
+                        <td>@ljubimac.Napomena</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

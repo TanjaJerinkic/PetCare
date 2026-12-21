@@ -1,0 +1,46 @@
+﻿@model List<PetCare.DAL.Entities.Usluga>
+
+@{
+    ViewData["Title"] = "Pregled usluga";
+}
+
+<div class="container mt-4">
+    <h2>Naše usluge</h2>
+    <p>Pregledajte usluge koje naš salon nudi vašim ljubimcima.</p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Trenutno nema dostupnih usluga.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var usluga in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@usluga.Naziv</h5>
+
+                            <p class="card-text">
+                                @usluga.Opis
+                            </p>
+
+                            <p>
+                                <strong>Cena:</strong>
+                                @usluga.Cena.ToString("N2") RSD
+                            </p>
+
+                            <p>
+                                <strong>Trajanje:</strong>
+                                @usluga.TrajanjeUMinutima minuta
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
