@@ -1,8 +1,9 @@
 ﻿
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
-using PetCare.DAL.Entities;
+using PetCare.Web.ViewModels;
 
 namespace PetCare.Web.Controllers
 {
@@ -19,22 +20,43 @@ namespace PetCare.Web.Controllers
         public async Task<IActionResult> Index()
         {
             var usluge = await _uslugaService.GetAllAsync();
-            return View(usluge);
+
+            var model = usluge.Select(u => new UslugaViewModel
+            {
+                UslugaId = u.UslugaId,
+                Naziv = u.Naziv,
+                Opis = u.Opis,
+                Cena = u.Cena,
+                TrajanjeUMinutima = u.TrajanjeUMinutima,
+                Aktivna = u.Aktivna
+            }).ToList();
+
+            return View(model);
         }
 
         public IActionResult Create()
         {
-            return View();
+            return View(new UslugaViewModel());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Usluga usluga)
+        public async Task<IActionResult> Create(UslugaViewModel model)
         {
             if (!ModelState.IsValid)
-                return View(usluga);
+                return View(model);
 
-            await _uslugaService.AddAsync(usluga);
+            var dto = new UslugaDto
+            {
+                Naziv = model.Naziv,
+                Opis = model.Opis,
+                Cena = model.Cena,
+                TrajanjeUMinutima = model.TrajanjeUMinutima,
+                Aktivna = model.Aktivna
+            };
+
+            await _uslugaService.AddAsync(dto);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -45,20 +67,41 @@ namespace PetCare.Web.Controllers
             if (usluga == null)
                 return NotFound();
 
-            return View(usluga);
+            var model = new UslugaViewModel
+            {
+                UslugaId = usluga.UslugaId,
+                Naziv = usluga.Naziv,
+                Opis = usluga.Opis,
+                Cena = usluga.Cena,
+                TrajanjeUMinutima = usluga.TrajanjeUMinutima,
+                Aktivna = usluga.Aktivna
+            };
+
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Usluga usluga)
+        public async Task<IActionResult> Edit(int id, UslugaViewModel model)
         {
-            if (id != usluga.UslugaId)
+            if (id != model.UslugaId)
                 return NotFound();
 
             if (!ModelState.IsValid)
-                return View(usluga);
+                return View(model);
 
-            await _uslugaService.UpdateAsync(usluga);
+            var dto = new UslugaDto
+            {
+                UslugaId = model.UslugaId,
+                Naziv = model.Naziv,
+                Opis = model.Opis,
+                Cena = model.Cena,
+                TrajanjeUMinutima = model.TrajanjeUMinutima,
+                Aktivna = model.Aktivna
+            };
+
+            await _uslugaService.UpdateAsync(dto);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -69,7 +112,17 @@ namespace PetCare.Web.Controllers
             if (usluga == null)
                 return NotFound();
 
-            return View(usluga);
+            var model = new UslugaViewModel
+            {
+                UslugaId = usluga.UslugaId,
+                Naziv = usluga.Naziv,
+                Opis = usluga.Opis,
+                Cena = usluga.Cena,
+                TrajanjeUMinutima = usluga.TrajanjeUMinutima,
+                Aktivna = usluga.Aktivna
+            };
+
+            return View(model);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -77,6 +130,7 @@ namespace PetCare.Web.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             await _uslugaService.DeleteAsync(id);
+
             return RedirectToAction(nameof(Index));
         }
     }
