@@ -140,7 +140,7 @@ namespace PetCare.Web.Controllers
             var zaposleni = await _zaposleniService.GetAktivniAsync();
 
             ViewBag.Ljubimci = new SelectList(
-                ljubimci, "LjubimacId", "Ime");
+                ljubimci, "LjubimacId", "Vrsta");
 
             ViewBag.Usluge = new SelectList(
                 usluge, "UslugaId", "Naziv");
