@@ -1,16 +1,15 @@
 ﻿
-using PetCare.DAL.Entities;
+using PetCare.BLL.DTOs;
 
 namespace PetCare.BLL.Interfaces
 {
     public interface IKlijentService
     {
-        Task<List<Klijent>> GetAllAsync();
-        Task<Klijent?> GetByIdAsync(int id);
-        Task AddAsync(Klijent klijent);
-        Task UpdateAsync(Klijent klijent);
+        Task<List<KlijentDto>> GetAllAsync();
+        Task<KlijentDto?> GetByIdAsync(int id);
+        Task AddAsync(KlijentDto klijent);
+        Task UpdateAsync(KlijentDto klijent);
         Task DeleteAsync(int id);
-
-        Task<Klijent?> GetByApplicationUserIdAsync(string applicationUserId);
+        Task<KlijentDto?> GetByApplicationUserIdAsync(string applicationUserId);
     }
 }
