@@ -50,7 +50,20 @@ namespace PetCare.Web.Controllers
             var ljubimci = await _ljubimacService
                 .GetByKlijentIdAsync(klijent.KlijentId);
 
-            return View(ljubimci);
+            var model = ljubimci.Select(l => new LjubimacViewModel
+            {
+                LjubimacId = l.LjubimacId,
+                Ime = l.Ime,
+                Vrsta = l.Vrsta,
+                Rasa = l.Rasa,
+                Starost = l.Starost,
+                Pol = l.Pol,
+                Napomena = l.Napomena,
+                KlijentId = l.KlijentId,
+                ImeKlijenta = l.ImeKlijenta
+            }).ToList();
+
+            return View(model);
         }
 
         // Prikaz forme za dodavanje ljubimca
@@ -103,7 +116,17 @@ namespace PetCare.Web.Controllers
         {
             var usluge = await _uslugaService.GetAktivneAsync();
 
-            return View(usluge);
+            var model = usluge.Select(u => new UslugaViewModel
+            {
+                UslugaId = u.UslugaId,
+                Naziv = u.Naziv,
+                Opis = u.Opis,
+                Cena = u.Cena,
+                TrajanjeUMinutima = u.TrajanjeUMinutima,
+                Aktivna = u.Aktivna
+            }).ToList();
+
+            return View(model);
         }
 
         // Popunjavanje padajućih lista za zakazivanje

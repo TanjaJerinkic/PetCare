@@ -1,4 +1,5 @@
-﻿namespace PetCare.Web.ViewModels
+﻿
+namespace PetCare.Web.ViewModels
 {
     public class LjubimacViewModel
     {
