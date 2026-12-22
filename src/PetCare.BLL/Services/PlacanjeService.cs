@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -14,36 +16,75 @@ namespace PetCare.BLL.Services
             _context = context;
         }
 
-        public async Task<List<Placanje>> GetAllAsync()
+        public async Task<List<PlacanjeDto>> GetAllAsync()
         {
             return await _context.Placanja
-                .Include(p => p.Termin)
-                    .ThenInclude(t => t.Ljubimac)
-                .Include(p => p.Termin)
-                    .ThenInclude(t => t.Usluga)
+                .Select(p => new PlacanjeDto
+                {
+                    PlacanjeId = p.PlacanjeId,
+                    Iznos = p.Iznos,
+                    DatumPlacanja = p.DatumPlacanja,
+                    NacinPlacanja = p.NacinPlacanja,
+                    Status = p.Status,
+                    TerminId = p.TerminId,
+                    ImeLjubimca = p.Termin != null && p.Termin.Ljubimac != null
+                        ? p.Termin.Ljubimac.Ime : string.Empty,
+                    NazivUsluge = p.Termin != null && p.Termin.Usluga != null
+                        ? p.Termin.Usluga.Naziv : string.Empty
+                })
                 .ToListAsync();
         }
 
-        public async Task<Placanje?> GetByIdAsync(int id)
+        public async Task<PlacanjeDto?> GetByIdAsync(int id)
         {
             return await _context.Placanja
-                .Include(p => p.Termin)
-                    .ThenInclude(t => t.Ljubimac)
-                .Include(p => p.Termin)
-                    .ThenInclude(t => t.Usluga)
-                .FirstOrDefaultAsync(p => p.PlacanjeId == id);
+                .Where(p => p.PlacanjeId == id)
+                .Select(p => new PlacanjeDto
+                {
+                    PlacanjeId = p.PlacanjeId,
+                    Iznos = p.Iznos,
+                    DatumPlacanja = p.DatumPlacanja,
+                    NacinPlacanja = p.NacinPlacanja,
+                    Status = p.Status,
+                    TerminId = p.TerminId,
+                    ImeLjubimca = p.Termin != null && p.Termin.Ljubimac != null
+                        ? p.Termin.Ljubimac.Ime : string.Empty,
+                    NazivUsluge = p.Termin != null && p.Termin.Usluga != null
+                        ? p.Termin.Usluga.Naziv : string.Empty
+                })
+                .FirstOrDefaultAsync();
         }
 
-        public async Task AddAsync(Placanje placanje)
+        public async Task AddAsync(PlacanjeDto placanje)
         {
-            _context.Placanja.Add(placanje);
+            var novoPlacanje = new Placanje
+            {
+                Iznos = placanje.Iznos,
+                DatumPlacanja = placanje.DatumPlacanja,
+                NacinPlacanja = placanje.NacinPlacanja,
+                Status = placanje.Status,
+                TerminId = placanje.TerminId
+            };
+
+            _context.Placanja.Add(novoPlacanje);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Placanje placanje)
+        public async Task UpdateAsync(PlacanjeDto placanje)
         {
-            _context.Placanja.Update(placanje);
-            await _context.SaveChangesAsync();
+            var postojecePlacanje = await _context.Placanja
+                .FindAsync(placanje.PlacanjeId);
+
+            if (postojecePlacanje != null)
+            {
+                postojecePlacanje.Iznos = placanje.Iznos;
+                postojecePlacanje.DatumPlacanja = placanje.DatumPlacanja;
+                postojecePlacanje.NacinPlacanja = placanje.NacinPlacanja;
+                postojecePlacanje.Status = placanje.Status;
+                postojecePlacanje.TerminId = placanje.TerminId;
+
+                await _context.SaveChangesAsync();
+            }
         }
 
         public async Task DeleteAsync(int id)

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<PetCare.DAL.Entities.Placanje>
+﻿@model IEnumerable<PetCare.Web.ViewModels.PlacanjeViewModel>
 
 @{
     ViewData["Title"] = "Pregled plaćanja";
@@ -26,9 +26,7 @@
         {
             <tr>
                 <td>
-                    @(placanje.Termin?.Ljubimac?.Ime ?? "Nije dostupno")
-                    -
-                    @(placanje.Termin?.Usluga?.Naziv ?? "Nije dostupno")
+                    @placanje.ImeLjubimca - @placanje.NazivUsluge
                 </td>
                 <td>@placanje.Iznos.ToString("N2") RSD</td>
                 <td>@placanje.DatumPlacanja.ToString("dd.MM.yyyy.")</td>

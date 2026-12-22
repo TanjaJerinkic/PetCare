@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
-using PetCare.DAL.Data;
-using PetCare.DAL.Entities;
-using Microsoft.EntityFrameworkCore;
+using PetCare.Web.ViewModels;
 
 namespace PetCare.Web.Controllers
 {
@@ -12,20 +12,33 @@ namespace PetCare.Web.Controllers
     public class PlacanjaController : Controller
     {
         private readonly IPlacanjeService _placanjeService;
-        private readonly PetCareDbContext _context;
+        private readonly ITerminService _terminService;
 
         public PlacanjaController(
             IPlacanjeService placanjeService,
-            PetCareDbContext context)
+            ITerminService terminService)
         {
             _placanjeService = placanjeService;
-            _context = context;
+            _terminService = terminService;
         }
 
         public async Task<IActionResult> Index()
         {
             var placanja = await _placanjeService.GetAllAsync();
-            return View(placanja);
+
+            var model = placanja.Select(p => new PlacanjeViewModel
+            {
+                PlacanjeId = p.PlacanjeId,
+                Iznos = p.Iznos,
+                DatumPlacanja = p.DatumPlacanja,
+                NacinPlacanja = p.NacinPlacanja,
+                Status = p.Status,
+                TerminId = p.TerminId,
+                ImeLjubimca = p.ImeLjubimca,
+                NazivUsluge = p.NazivUsluge
+            }).ToList();
+
+            return View(model);
         }
 
         public async Task<IActionResult> Create()
@@ -36,16 +49,25 @@ namespace PetCare.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Placanje placanje)
+        public async Task<IActionResult> Create(PlacanjeViewModel model)
         {
             if (ModelState.IsValid)
             {
-                await _placanjeService.AddAsync(placanje);
+                var dto = new PlacanjeDto
+                {
+                    Iznos = model.Iznos,
+                    DatumPlacanja = model.DatumPlacanja,
+                    NacinPlacanja = model.NacinPlacanja,
+                    Status = model.Status,
+                    TerminId = model.TerminId
+                };
+
+                await _placanjeService.AddAsync(dto);
                 return RedirectToAction(nameof(Index));
             }
 
-            await PopuniTermine(placanje.TerminId);
-            return View(placanje);
+            await PopuniTermine(model.TerminId);
+            return View(model);
         }
 
         public async Task<IActionResult> Edit(int id)
@@ -55,25 +77,47 @@ namespace PetCare.Web.Controllers
             if (placanje == null)
                 return NotFound();
 
-            await PopuniTermine(placanje.TerminId);
-            return View(placanje);
+            var model = new PlacanjeViewModel
+            {
+                PlacanjeId = placanje.PlacanjeId,
+                Iznos = placanje.Iznos,
+                DatumPlacanja = placanje.DatumPlacanja,
+                NacinPlacanja = placanje.NacinPlacanja,
+                Status = placanje.Status,
+                TerminId = placanje.TerminId,
+                ImeLjubimca = placanje.ImeLjubimca,
+                NazivUsluge = placanje.NazivUsluge
+            };
+
+            await PopuniTermine(model.TerminId);
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Placanje placanje)
+        public async Task<IActionResult> Edit(int id, PlacanjeViewModel model)
         {
-            if (id != placanje.PlacanjeId)
+            if (id != model.PlacanjeId)
                 return NotFound();
 
             if (ModelState.IsValid)
             {
-                await _placanjeService.UpdateAsync(placanje);
+                var dto = new PlacanjeDto
+                {
+                    PlacanjeId = model.PlacanjeId,
+                    Iznos = model.Iznos,
+                    DatumPlacanja = model.DatumPlacanja,
+                    NacinPlacanja = model.NacinPlacanja,
+                    Status = model.Status,
+                    TerminId = model.TerminId
+                };
+
+                await _placanjeService.UpdateAsync(dto);
                 return RedirectToAction(nameof(Index));
             }
 
-            await PopuniTermine(placanje.TerminId);
-            return View(placanje);
+            await PopuniTermine(model.TerminId);
+            return View(model);
         }
 
         public async Task<IActionResult> Delete(int id)
@@ -83,7 +127,19 @@ namespace PetCare.Web.Controllers
             if (placanje == null)
                 return NotFound();
 
-            return View(placanje);
+            var model = new PlacanjeViewModel
+            {
+                PlacanjeId = placanje.PlacanjeId,
+                Iznos = placanje.Iznos,
+                DatumPlacanja = placanje.DatumPlacanja,
+                NacinPlacanja = placanje.NacinPlacanja,
+                Status = placanje.Status,
+                TerminId = placanje.TerminId,
+                ImeLjubimca = placanje.ImeLjubimca,
+                NazivUsluge = placanje.NazivUsluge
+            };
+
+            return View(model);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -96,16 +152,13 @@ namespace PetCare.Web.Controllers
 
         private async Task PopuniTermine(int? selectedId = null)
         {
-            var termini = await _context.Termini
-                .Include(t => t.Ljubimac)
-                .Include(t => t.Usluga)
-                .ToListAsync();
+            var termini = await _terminService.GetAllAsync();
 
             ViewBag.TerminId = new SelectList(
                 termini.Select(t => new
                 {
                     t.TerminId,
-                    Prikaz = $"{t.Ljubimac!.Ime} - {t.Usluga!.Naziv} ({t.DatumVreme:dd.MM.yyyy. HH:mm})"
+                    Prikaz = $"{t.ImeLjubimca} - {t.NazivUsluge} ({t.DatumVreme:dd.MM.yyyy. HH:mm})"
                 }),
                 "TerminId",
                 "Prikaz",

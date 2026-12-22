@@ -1,4 +1,4 @@
-﻿@model PetCare.DAL.Entities.Placanje
+﻿@model PetCare.Web.ViewModels.PlacanjeViewModel
 
 @{
     ViewData["Title"] = "Brisanje plaćanja";
@@ -7,15 +7,12 @@
 <h1>Brisanje plaćanja</h1>
 
 <h4>Da li ste sigurni da želite da obrišete ovo plaćanje?</h4>
-
 <hr />
 
 <dl class="row">
     <dt class="col-sm-3">Termin</dt>
     <dd class="col-sm-9">
-        @(Model.Termin?.Ljubimac?.Ime ?? "Nije dostupno")
-        -
-        @(Model.Termin?.Usluga?.Naziv ?? "Nije dostupno")
+        @Model.ImeLjubimca - @Model.NazivUsluge
     </dd>
 
     <dt class="col-sm-3">Iznos</dt>
