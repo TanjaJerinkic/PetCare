@@ -1,4 +1,4 @@
-﻿@model List<PetCare.DAL.Entities.Ljubimac>
+﻿@model List<PetCare.Web.ViewModels.LjubimacViewModel>
 
 @{
     ViewData["Title"] = "Ljubimci";
@@ -37,10 +37,7 @@
                         <td>@ljubimac.Rasa</td>
                         <td>@ljubimac.Starost</td>
                         <td>@ljubimac.Pol</td>
-                        <td>
-                            @ljubimac.Klijent?.Ime
-                            @ljubimac.Klijent?.Prezime
-                        </td>
+                        <td>@ljubimac.ImeKlijenta</td>
                         <td>
                             <a asp-action="Edit"
                                asp-route-id="@ljubimac.LjubimacId"

@@ -1,17 +1,16 @@
-﻿
-using PetCare.DAL.Entities;
+﻿using PetCare.BLL.DTOs;
 
 namespace PetCare.BLL.Interfaces
 {
     public interface ILjubimacService
     {
-        Task<List<Ljubimac>> GetAllAsync();
-        Task<Ljubimac?> GetByIdAsync(int id);
-        Task AddAsync(Ljubimac ljubimac);
-        Task UpdateAsync(Ljubimac ljubimac);
+        Task<List<LjubimacDto>> GetAllAsync();
+        Task<LjubimacDto?> GetByIdAsync(int id);
+        Task AddAsync(LjubimacDto ljubimac);
+        Task UpdateAsync(LjubimacDto ljubimac);
         Task DeleteAsync(int id);
 
-        Task<List<Ljubimac>> GetByKlijentIdAsync(int klijentId);
-        Task AddForKlijentAsync(Ljubimac ljubimac, int klijentId);
+        Task<List<LjubimacDto>> GetByKlijentIdAsync(int klijentId);
+        Task AddForKlijentAsync(LjubimacDto ljubimac, int klijentId);
     }
 }

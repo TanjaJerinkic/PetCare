@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Entities;
 using PetCare.Web.ViewModels;
@@ -81,7 +82,7 @@ namespace PetCare.Web.Controllers
             if (klijent == null)
                 return NotFound("Podaci o klijentu nisu pronađeni.");
 
-            var ljubimac = new Ljubimac
+            var ljubimac = new LjubimacDto
             {
                 Ime = model.Ime.Trim(),
                 Vrsta = model.Vrsta.Trim(),
@@ -106,7 +107,7 @@ namespace PetCare.Web.Controllers
             return View(usluge);
         }
 
-        // Popunjavanje padajucih lista za zakazivanje
+        // Popunjavanje padajućih lista za zakazivanje
         private async Task PopuniListeAsync(int klijentId)
         {
             var ljubimci = await _ljubimacService
@@ -150,7 +151,7 @@ namespace PetCare.Web.Controllers
             });
         }
 
-        // Cuvanje zakazanog termina
+        // Čuvanje zakazanog termina
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ZakaziTermin(

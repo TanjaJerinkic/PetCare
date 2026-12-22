@@ -1,4 +1,4 @@
-﻿@model PetCare.DAL.Entities.Ljubimac
+﻿@model PetCare.Web.ViewModels.LjubimacViewModel
 
 @{
     ViewData["Title"] = "Brisanje ljubimca";
@@ -15,7 +15,7 @@
         <p><strong>Rasa:</strong> @Model.Rasa</p>
         <p><strong>Starost:</strong> @Model.Starost</p>
         <p><strong>Pol:</strong> @Model.Pol</p>
-        <p><strong>Vlasnik:</strong> @Model.Klijent?.Ime @Model.Klijent?.Prezime</p>
+        <p><strong>Vlasnik:</strong> @Model.ImeKlijenta</p>
     </div>
 
     <form asp-action="Delete" method="post">
