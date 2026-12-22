@@ -17,7 +17,7 @@ namespace PetCare.DAL.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -267,7 +267,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasIndex("ApplicationUserId");
 
-                    b.ToTable("Klijenti");
+                    b.ToTable("Klijenti", (string)null);
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Ljubimac", b =>
@@ -308,7 +308,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasIndex("KlijentId");
 
-                    b.ToTable("Ljubimci");
+                    b.ToTable("Ljubimci", (string)null);
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Placanje", b =>
@@ -340,7 +340,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasIndex("TerminId");
 
-                    b.ToTable("Placanja");
+                    b.ToTable("Placanja", (string)null);
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Termin", b =>
@@ -379,7 +379,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasIndex("ZaposleniId");
 
-                    b.ToTable("Termini");
+                    b.ToTable("Termini", (string)null);
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Tretman", b =>
@@ -408,7 +408,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasIndex("TerminId");
 
-                    b.ToTable("Tretmani");
+                    b.ToTable("Tretmani", (string)null);
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Usluga", b =>
@@ -438,7 +438,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasKey("UslugaId");
 
-                    b.ToTable("Usluge");
+                    b.ToTable("Usluge", (string)null);
                 });
 
             modelBuilder.Entity("PetCare.DAL.Entities.Zaposleni", b =>
@@ -479,7 +479,7 @@ namespace PetCare.DAL.Data.Migrations
 
                     b.HasIndex("ApplicationUserId");
 
-                    b.ToTable("Zaposleni");
+                    b.ToTable("Zaposleni", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

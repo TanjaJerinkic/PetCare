@@ -1,0 +1,74 @@
+﻿@model List<PetCare.DAL.Entities.Termin>
+
+@{
+    ViewData["Title"] = "Moji termini";
+}
+
+<div class="container mt-4">
+    <h2>Moji termini</h2>
+    <p>Pregled termina koji su dodeljeni vama.</p>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Trenutno nemate dodeljenih termina.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Datum i vreme</th>
+                    <th>Ljubimac</th>
+                    <th>Usluga</th>
+                    <th>Status</th>
+                    <th>Napomena</th>
+                    <th>Promena statusa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var termin in Model)
+                {
+                    <tr>
+                        <td>@termin.DatumVreme.ToString("dd.MM.yyyy. HH:mm")</td>
+                        <td>@termin.Ljubimac?.Ime</td>
+                        <td>@termin.Usluga?.Naziv</td>
+                        <td>@termin.Status</td>
+                        <td>@termin.Napomena</td>
+                        <td>
+                            <form asp-action="PromeniStatus"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@termin.TerminId" />
+
+                                <select name="status" class="form-select mb-2">
+                                    <option value="Zakazan"
+                                            selected="@(termin.Status == "Zakazan")">
+                                        Zakazan
+                                    </option>
+                                    <option value="U toku"
+                                            selected="@(termin.Status == "U toku")">
+                                        U toku
+                                    </option>
+                                    <option value="Završen"
+                                            selected="@(termin.Status == "Završen")">
+                                        Završen
+                                    </option>
+                                </select>
+
+                                <button type="submit"
+                                        class="btn btn-primary btn-sm">
+                                    Sačuvaj
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

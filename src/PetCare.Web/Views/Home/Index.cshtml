@@ -107,6 +107,32 @@
         </div>
     }
 
+    @if (User.IsInRole("Zaposleni"))
+    {
+        <h2 class="text-center mb-4">Moj nalog zaposlenog</h2>
+
+        <p class="text-center text-muted mb-4">
+            Ovde možete pregledati svoje termine i ažurirati njihov status.
+        </p>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-4">
+                    <h4>Moji termini</h4>
+                    <p>
+                        Pregledajte termine koji su vam dodeljeni
+                        i promenite njihov status.
+                    </p>
+                    <a asp-controller="ZaposleniPortal"
+                       asp-action="MojiTermini"
+                       class="btn btn-primary mt-auto">
+                        Moji termini
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
     @if (User.IsInRole("Klijent"))
     {
         <h2 class="text-center mb-4">Moj PetCare nalog</h2>

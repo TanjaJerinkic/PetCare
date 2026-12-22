@@ -1,5 +1,4 @@
-﻿
-@model List<PetCare.DAL.Entities.Zaposleni>
+﻿@model List<PetCare.DAL.Entities.Zaposleni>
 
 @{
     ViewData["Title"] = "Zaposleni";
@@ -14,6 +13,20 @@
         </a>
     </div>
 
+    @if (TempData["Poruka"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Poruka"]
+        </div>
+    }
+
+    @if (TempData["Greska"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Greska"]
+        </div>
+    }
+
     @if (Model != null && Model.Any())
     {
         <table class="table table-striped table-bordered">
@@ -25,6 +38,7 @@
                     <th>Telefon</th>
                     <th>Specijalnost</th>
                     <th>Status</th>
+                    <th>Korisnički nalog</th>
                     <th>Akcije</th>
                 </tr>
             </thead>
@@ -39,6 +53,22 @@
                         <td>@zaposleni.Telefon</td>
                         <td>@zaposleni.Specijalnost</td>
                         <td>@(zaposleni.Aktivan ? "Aktivan" : "Neaktivan")</td>
+
+                        <td>
+                            @if (string.IsNullOrEmpty(zaposleni.ApplicationUserId))
+                            {
+                                <a asp-action="KreirajNalog"
+                                   asp-route-id="@zaposleni.ZaposleniId"
+                                   class="btn btn-success btn-sm">
+                                    Kreiraj nalog
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-success">Povezan</span>
+                            }
+                        </td>
+
                         <td>
                             <a asp-action="Edit"
                                asp-route-id="@zaposleni.ZaposleniId"

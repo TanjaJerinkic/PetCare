@@ -19,10 +19,8 @@ namespace PetCare.BLL.Services
         {
             return await _context.Termini
                 .Include(t => t.Ljubimac)
-                    .ThenInclude(l => l.Klijent)
                 .Include(t => t.Usluga)
                 .Include(t => t.Zaposleni)
-                .OrderBy(t => t.DatumVreme)
                 .ToListAsync();
         }
 
@@ -58,7 +56,6 @@ namespace PetCare.BLL.Services
             }
         }
 
-        // Prikaz termina koji pripadaju ljubimcima odredjenog klijenta
         public async Task<List<Termin>> GetByKlijentIdAsync(int klijentId)
         {
             return await _context.Termini
@@ -67,6 +64,16 @@ namespace PetCare.BLL.Services
                 .Include(t => t.Zaposleni)
                 .Where(t => t.Ljubimac != null &&
                             t.Ljubimac.KlijentId == klijentId)
+                .OrderByDescending(t => t.DatumVreme)
+                .ToListAsync();
+        }
+
+        public async Task<List<Termin>> GetByZaposleniIdAsync(int zaposleniId)
+        {
+            return await _context.Termini
+                .Include(t => t.Ljubimac)
+                .Include(t => t.Usluga)
+                .Where(t => t.ZaposleniId == zaposleniId)
                 .OrderBy(t => t.DatumVreme)
                 .ToListAsync();
         }

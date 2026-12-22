@@ -1,5 +1,4 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -25,6 +24,12 @@ namespace PetCare.BLL.Services
             return await _context.Zaposleni.FindAsync(id);
         }
 
+        public async Task<Zaposleni?> GetByApplicationUserIdAsync(string applicationUserId)
+        {
+            return await _context.Zaposleni
+                .FirstOrDefaultAsync(z => z.ApplicationUserId == applicationUserId);
+        }
+
         public async Task AddAsync(Zaposleni zaposleni)
         {
             _context.Zaposleni.Add(zaposleni);
@@ -48,7 +53,6 @@ namespace PetCare.BLL.Services
             }
         }
 
-        // Vraca samo aktivne zaposlene
         public async Task<List<Zaposleni>> GetAktivniAsync()
         {
             return await _context.Zaposleni
