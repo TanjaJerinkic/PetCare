@@ -1,11 +1,9 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
-using PetCare.DAL.Data;
-using PetCare.DAL.Entities;
+using PetCare.Web.ViewModels;
 
 namespace PetCare.Web.Controllers
 {
@@ -13,39 +11,64 @@ namespace PetCare.Web.Controllers
     public class TretmaniController : Controller
     {
         private readonly ITretmanService _tretmanService;
-        private readonly PetCareDbContext _context;
+        private readonly ITerminService _terminService;
 
         public TretmaniController(
             ITretmanService tretmanService,
-            PetCareDbContext context)
+            ITerminService terminService)
         {
             _tretmanService = tretmanService;
-            _context = context;
+            _terminService = terminService;
         }
 
         public async Task<IActionResult> Index()
         {
             var tretmani = await _tretmanService.GetAllAsync();
-            return View(tretmani);
+
+            var model = tretmani.Select(t => new TretmanViewModel
+            {
+                TretmanId = t.TretmanId,
+                Opis = t.Opis,
+                Napomena = t.Napomena,
+                DatumTretmana = t.DatumTretmana,
+                TerminId = t.TerminId,
+                ImeLjubimca = t.ImeLjubimca,
+                NazivUsluge = t.NazivUsluge
+            }).ToList();
+
+            return View(model);
         }
 
         public async Task<IActionResult> Create()
         {
             await UcitajTermine();
-            return View();
+
+            return View(new TretmanViewModel
+            {
+                DatumTretmana = DateTime.Today
+            });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Tretman tretman)
+        public async Task<IActionResult> Create(TretmanViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                await UcitajTermine(tretman);
-                return View(tretman);
+                await UcitajTermine(model);
+                return View(model);
             }
 
+            var tretman = new TretmanDto
+            {
+                Opis = model.Opis,
+                Napomena = model.Napomena,
+                DatumTretmana = model.DatumTretmana,
+                TerminId = model.TerminId
+            };
+
             await _tretmanService.AddAsync(tretman);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -56,24 +79,46 @@ namespace PetCare.Web.Controllers
             if (tretman == null)
                 return NotFound();
 
-            await UcitajTermine(tretman);
-            return View(tretman);
+            var model = new TretmanViewModel
+            {
+                TretmanId = tretman.TretmanId,
+                Opis = tretman.Opis,
+                Napomena = tretman.Napomena,
+                DatumTretmana = tretman.DatumTretmana,
+                TerminId = tretman.TerminId,
+                ImeLjubimca = tretman.ImeLjubimca,
+                NazivUsluge = tretman.NazivUsluge
+            };
+
+            await UcitajTermine(model);
+
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Tretman tretman)
+        public async Task<IActionResult> Edit(int id, TretmanViewModel model)
         {
-            if (id != tretman.TretmanId)
+            if (id != model.TretmanId)
                 return NotFound();
 
             if (!ModelState.IsValid)
             {
-                await UcitajTermine(tretman);
-                return View(tretman);
+                await UcitajTermine(model);
+                return View(model);
             }
 
+            var tretman = new TretmanDto
+            {
+                TretmanId = model.TretmanId,
+                Opis = model.Opis,
+                Napomena = model.Napomena,
+                DatumTretmana = model.DatumTretmana,
+                TerminId = model.TerminId
+            };
+
             await _tretmanService.UpdateAsync(tretman);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -84,7 +129,18 @@ namespace PetCare.Web.Controllers
             if (tretman == null)
                 return NotFound();
 
-            return View(tretman);
+            var model = new TretmanViewModel
+            {
+                TretmanId = tretman.TretmanId,
+                Opis = tretman.Opis,
+                Napomena = tretman.Napomena,
+                DatumTretmana = tretman.DatumTretmana,
+                TerminId = tretman.TerminId,
+                ImeLjubimca = tretman.ImeLjubimca,
+                NazivUsluge = tretman.NazivUsluge
+            };
+
+            return View(model);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -92,23 +148,20 @@ namespace PetCare.Web.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             await _tretmanService.DeleteAsync(id);
+
             return RedirectToAction(nameof(Index));
         }
 
-        private async Task UcitajTermine(Tretman? tretman = null)
+        private async Task UcitajTermine(TretmanViewModel? tretman = null)
         {
-            var termini = await _context.Termini
-                .Include(t => t.Ljubimac)
-                .Include(t => t.Usluga)
-                .OrderByDescending(t => t.DatumVreme)
-                .ToListAsync();
+            var termini = await _terminService.GetAllAsync();
 
             var stavke = termini.Select(t => new
             {
                 t.TerminId,
                 Opis = t.DatumVreme.ToString("dd.MM.yyyy HH:mm")
-                    + " - " + t.Ljubimac.Ime
-                    + " - " + t.Usluga.Naziv
+                    + " - " + t.ImeLjubimca
+                    + " - " + t.NazivUsluge
             }).ToList();
 
             ViewBag.Termini = new SelectList(

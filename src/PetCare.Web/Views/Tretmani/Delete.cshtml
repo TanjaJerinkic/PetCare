@@ -1,4 +1,4 @@
-﻿@model PetCare.DAL.Entities.Tretman
+﻿@model PetCare.Web.ViewModels.TretmanViewModel
 
 @{
     ViewData["Title"] = "Brisanje tretmana";
@@ -19,12 +19,12 @@
 
         <dt class="col-sm-3">Ljubimac:</dt>
         <dd class="col-sm-9">
-            @Model.Termin?.Ljubimac?.Ime
+            @Model.ImeLjubimca
         </dd>
 
         <dt class="col-sm-3">Usluga:</dt>
         <dd class="col-sm-9">
-            @Model.Termin?.Usluga?.Naziv
+            @Model.NazivUsluge
         </dd>
 
         <dt class="col-sm-3">Opis:</dt>

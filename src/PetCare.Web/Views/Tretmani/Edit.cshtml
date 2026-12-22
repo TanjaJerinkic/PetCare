@@ -1,4 +1,4 @@
-﻿@model PetCare.DAL.Entities.Tretman
+﻿@model PetCare.Web.ViewModels.TretmanViewModel
 
 @{
     ViewData["Title"] = "Izmena tretmana";
@@ -11,7 +11,7 @@
 
     <div class="row">
         <div class="col-md-6">
-            <form asp-action="Edit" method="post">
+            <form asp-action="Edit" asp-route-id="@Model.TretmanId" method="post">
                 <input type="hidden" asp-for="TretmanId" />
 
                 <div class="mb-3">

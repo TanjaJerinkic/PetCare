@@ -1,4 +1,4 @@
-﻿@model List<PetCare.DAL.Entities.Tretman>
+﻿@model List<PetCare.Web.ViewModels.TretmanViewModel>
 
 @{
     ViewData["Title"] = "Tretmani";
@@ -32,8 +32,8 @@
                 {
                     <tr>
                         <td>@tretman.DatumTretmana.ToString("dd.MM.yyyy.")</td>
-                        <td>@tretman.Termin?.Ljubimac?.Ime</td>
-                        <td>@tretman.Termin?.Usluga?.Naziv</td>
+                        <td>@tretman.ImeLjubimca</td>
+                        <td>@tretman.NazivUsluge</td>
                         <td>@tretman.Opis</td>
                         <td>@tretman.Napomena</td>
                         <td>

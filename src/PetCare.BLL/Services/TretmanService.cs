@@ -1,5 +1,5 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -15,36 +15,75 @@ namespace PetCare.BLL.Services
             _context = context;
         }
 
-        public async Task<List<Tretman>> GetAllAsync()
+        public async Task<List<TretmanDto>> GetAllAsync()
         {
             return await _context.Tretmani
-                .Include(t => t.Termin)
-                    .ThenInclude(t => t.Ljubimac)
-                .Include(t => t.Termin)
-                    .ThenInclude(t => t.Usluga)
                 .OrderByDescending(t => t.DatumTretmana)
+                .Select(t => new TretmanDto
+                {
+                    TretmanId = t.TretmanId,
+                    Opis = t.Opis,
+                    Napomena = t.Napomena,
+                    DatumTretmana = t.DatumTretmana,
+                    TerminId = t.TerminId,
+                    ImeLjubimca = t.Termin != null &&
+                                  t.Termin.Ljubimac != null
+                        ? t.Termin.Ljubimac.Ime : string.Empty,
+                    NazivUsluge = t.Termin != null &&
+                                  t.Termin.Usluga != null
+                        ? t.Termin.Usluga.Naziv : string.Empty
+                })
                 .ToListAsync();
         }
 
-        public async Task<Tretman?> GetByIdAsync(int id)
+        public async Task<TretmanDto?> GetByIdAsync(int id)
         {
             return await _context.Tretmani
-                .Include(t => t.Termin)
-                    .ThenInclude(t => t.Ljubimac)
-                .Include(t => t.Termin)
-                    .ThenInclude(t => t.Usluga)
-                .FirstOrDefaultAsync(t => t.TretmanId == id);
+                .Where(t => t.TretmanId == id)
+                .Select(t => new TretmanDto
+                {
+                    TretmanId = t.TretmanId,
+                    Opis = t.Opis,
+                    Napomena = t.Napomena,
+                    DatumTretmana = t.DatumTretmana,
+                    TerminId = t.TerminId,
+                    ImeLjubimca = t.Termin != null &&
+                                  t.Termin.Ljubimac != null
+                        ? t.Termin.Ljubimac.Ime : string.Empty,
+                    NazivUsluge = t.Termin != null &&
+                                  t.Termin.Usluga != null
+                        ? t.Termin.Usluga.Naziv : string.Empty
+                })
+                .FirstOrDefaultAsync();
         }
 
-        public async Task AddAsync(Tretman tretman)
+        public async Task AddAsync(TretmanDto tretman)
         {
-            _context.Tretmani.Add(tretman);
+            var noviTretman = new Tretman
+            {
+                Opis = tretman.Opis,
+                Napomena = tretman.Napomena,
+                DatumTretmana = tretman.DatumTretmana,
+                TerminId = tretman.TerminId
+            };
+
+            _context.Tretmani.Add(noviTretman);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Tretman tretman)
+        public async Task UpdateAsync(TretmanDto tretman)
         {
-            _context.Tretmani.Update(tretman);
+            var postojeciTretman = await _context.Tretmani
+                .FindAsync(tretman.TretmanId);
+
+            if (postojeciTretman == null)
+                return;
+
+            postojeciTretman.Opis = tretman.Opis;
+            postojeciTretman.Napomena = tretman.Napomena;
+            postojeciTretman.DatumTretmana = tretman.DatumTretmana;
+            postojeciTretman.TerminId = tretman.TerminId;
+
             await _context.SaveChangesAsync();
         }
 
