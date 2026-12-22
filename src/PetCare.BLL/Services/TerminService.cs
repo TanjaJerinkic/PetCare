@@ -1,5 +1,5 @@
-﻿
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -15,33 +15,100 @@ namespace PetCare.BLL.Services
             _context = context;
         }
 
-        public async Task<List<Termin>> GetAllAsync()
+        public async Task<List<TerminDto>> GetAllAsync()
         {
             return await _context.Termini
-                .Include(t => t.Ljubimac)
-                .Include(t => t.Usluga)
-                .Include(t => t.Zaposleni)
+                .Select(t => new TerminDto
+                {
+                    TerminId = t.TerminId,
+                    DatumVreme = t.DatumVreme,
+                    Status = t.Status,
+                    Napomena = t.Napomena,
+
+                    LjubimacId = t.LjubimacId,
+                    ImeLjubimca = t.Ljubimac != null
+                        ? t.Ljubimac.Ime : string.Empty,
+                    ImeVlasnika = t.Ljubimac != null && t.Ljubimac.Klijent != null
+                        ? t.Ljubimac.Klijent.Ime : string.Empty,
+                    PrezimeVlasnika = t.Ljubimac != null && t.Ljubimac.Klijent != null
+                        ? t.Ljubimac.Klijent.Prezime : string.Empty,
+
+                    UslugaId = t.UslugaId,
+                    NazivUsluge = t.Usluga != null
+                        ? t.Usluga.Naziv : string.Empty,
+
+                    ZaposleniId = t.ZaposleniId,
+                    ImeZaposlenog = t.Zaposleni != null
+                        ? t.Zaposleni.Ime : string.Empty,
+                    PrezimeZaposlenog = t.Zaposleni != null
+                        ? t.Zaposleni.Prezime : string.Empty
+                })
                 .ToListAsync();
         }
 
-        public async Task<Termin?> GetByIdAsync(int id)
+        public async Task<TerminDto?> GetByIdAsync(int id)
         {
             return await _context.Termini
-                .Include(t => t.Ljubimac)
-                .Include(t => t.Usluga)
-                .Include(t => t.Zaposleni)
-                .FirstOrDefaultAsync(t => t.TerminId == id);
+                .Where(t => t.TerminId == id)
+                .Select(t => new TerminDto
+                {
+                    TerminId = t.TerminId,
+                    DatumVreme = t.DatumVreme,
+                    Status = t.Status,
+                    Napomena = t.Napomena,
+
+                    LjubimacId = t.LjubimacId,
+                    ImeLjubimca = t.Ljubimac != null
+                        ? t.Ljubimac.Ime : string.Empty,
+                    ImeVlasnika = t.Ljubimac != null && t.Ljubimac.Klijent != null
+                        ? t.Ljubimac.Klijent.Ime : string.Empty,
+                    PrezimeVlasnika = t.Ljubimac != null && t.Ljubimac.Klijent != null
+                        ? t.Ljubimac.Klijent.Prezime : string.Empty,
+
+                    UslugaId = t.UslugaId,
+                    NazivUsluge = t.Usluga != null
+                        ? t.Usluga.Naziv : string.Empty,
+
+                    ZaposleniId = t.ZaposleniId,
+                    ImeZaposlenog = t.Zaposleni != null
+                        ? t.Zaposleni.Ime : string.Empty,
+                    PrezimeZaposlenog = t.Zaposleni != null
+                        ? t.Zaposleni.Prezime : string.Empty
+                })
+                .FirstOrDefaultAsync();
         }
 
-        public async Task AddAsync(Termin termin)
+        public async Task AddAsync(TerminDto termin)
         {
-            _context.Termini.Add(termin);
+            var noviTermin = new Termin
+            {
+                DatumVreme = termin.DatumVreme,
+                Status = termin.Status,
+                Napomena = termin.Napomena,
+                LjubimacId = termin.LjubimacId,
+                UslugaId = termin.UslugaId,
+                ZaposleniId = termin.ZaposleniId
+            };
+
+            _context.Termini.Add(noviTermin);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Termin termin)
+        public async Task UpdateAsync(TerminDto termin)
         {
-            _context.Termini.Update(termin);
+            var postojeciTermin = await _context.Termini
+                .FindAsync(termin.TerminId);
+
+            if (postojeciTermin == null)
+                return;
+
+            postojeciTermin.DatumVreme = termin.DatumVreme;
+            postojeciTermin.Status = termin.Status;
+            postojeciTermin.Napomena = termin.Napomena;
+            postojeciTermin.LjubimacId = termin.LjubimacId;
+            postojeciTermin.UslugaId = termin.UslugaId;
+            postojeciTermin.ZaposleniId = termin.ZaposleniId;
+
             await _context.SaveChangesAsync();
         }
 
@@ -56,25 +123,58 @@ namespace PetCare.BLL.Services
             }
         }
 
-        public async Task<List<Termin>> GetByKlijentIdAsync(int klijentId)
+        public async Task<List<TerminDto>> GetByKlijentIdAsync(int klijentId)
         {
             return await _context.Termini
-                .Include(t => t.Ljubimac)
-                .Include(t => t.Usluga)
-                .Include(t => t.Zaposleni)
                 .Where(t => t.Ljubimac != null &&
                             t.Ljubimac.KlijentId == klijentId)
                 .OrderByDescending(t => t.DatumVreme)
+                .Select(t => new TerminDto
+                {
+                    TerminId = t.TerminId,
+                    DatumVreme = t.DatumVreme,
+                    Status = t.Status,
+                    Napomena = t.Napomena,
+
+                    LjubimacId = t.LjubimacId,
+                    ImeLjubimca = t.Ljubimac != null
+                        ? t.Ljubimac.Ime : string.Empty,
+
+                    UslugaId = t.UslugaId,
+                    NazivUsluge = t.Usluga != null
+                        ? t.Usluga.Naziv : string.Empty,
+
+                    ZaposleniId = t.ZaposleniId,
+                    ImeZaposlenog = t.Zaposleni != null
+                        ? t.Zaposleni.Ime : string.Empty,
+                    PrezimeZaposlenog = t.Zaposleni != null
+                        ? t.Zaposleni.Prezime : string.Empty
+                })
                 .ToListAsync();
         }
 
-        public async Task<List<Termin>> GetByZaposleniIdAsync(int zaposleniId)
+        public async Task<List<TerminDto>> GetByZaposleniIdAsync(int zaposleniId)
         {
             return await _context.Termini
-                .Include(t => t.Ljubimac)
-                .Include(t => t.Usluga)
                 .Where(t => t.ZaposleniId == zaposleniId)
                 .OrderBy(t => t.DatumVreme)
+                .Select(t => new TerminDto
+                {
+                    TerminId = t.TerminId,
+                    DatumVreme = t.DatumVreme,
+                    Status = t.Status,
+                    Napomena = t.Napomena,
+
+                    LjubimacId = t.LjubimacId,
+                    ImeLjubimca = t.Ljubimac != null
+                        ? t.Ljubimac.Ime : string.Empty,
+
+                    UslugaId = t.UslugaId,
+                    NazivUsluge = t.Usluga != null
+                        ? t.Usluga.Naziv : string.Empty,
+
+                    ZaposleniId = t.ZaposleniId
+                })
                 .ToListAsync();
         }
     }

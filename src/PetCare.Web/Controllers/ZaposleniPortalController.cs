@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PetCare.BLL.Interfaces;
+using PetCare.Web.ViewModels;
 using System.Security.Claims;
 
 namespace PetCare.Web.Controllers
@@ -37,7 +38,20 @@ namespace PetCare.Web.Controllers
             var termini = await _terminService
                 .GetByZaposleniIdAsync(zaposleni.ZaposleniId);
 
-            return View(termini);
+            var model = termini.Select(t => new TerminViewModel
+            {
+                TerminId = t.TerminId,
+                DatumVreme = t.DatumVreme,
+                Status = t.Status,
+                Napomena = t.Napomena,
+                LjubimacId = t.LjubimacId,
+                ImeLjubimca = t.ImeLjubimca,
+                UslugaId = t.UslugaId,
+                NazivUsluge = t.NazivUsluge,
+                ZaposleniId = t.ZaposleniId
+            }).ToList();
+
+            return View(model);
         }
 
         [HttpPost]

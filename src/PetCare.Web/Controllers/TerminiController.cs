@@ -1,11 +1,9 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
-using PetCare.DAL.Data;
-using PetCare.DAL.Entities;
+using PetCare.Web.ViewModels;
 
 namespace PetCare.Web.Controllers
 {
@@ -13,39 +11,79 @@ namespace PetCare.Web.Controllers
     public class TerminiController : Controller
     {
         private readonly ITerminService _terminService;
-        private readonly PetCareDbContext _context;
+        private readonly ILjubimacService _ljubimacService;
+        private readonly IUslugaService _uslugaService;
+        private readonly IZaposleniService _zaposleniService;
 
         public TerminiController(
             ITerminService terminService,
-            PetCareDbContext context)
+            ILjubimacService ljubimacService,
+            IUslugaService uslugaService,
+            IZaposleniService zaposleniService)
         {
             _terminService = terminService;
-            _context = context;
+            _ljubimacService = ljubimacService;
+            _uslugaService = uslugaService;
+            _zaposleniService = zaposleniService;
         }
 
         public async Task<IActionResult> Index()
         {
             var termini = await _terminService.GetAllAsync();
-            return View(termini);
+
+            var model = termini.Select(t => new TerminViewModel
+            {
+                TerminId = t.TerminId,
+                DatumVreme = t.DatumVreme,
+                Status = t.Status,
+                Napomena = t.Napomena,
+                LjubimacId = t.LjubimacId,
+                ImeLjubimca = t.ImeLjubimca,
+                ImeVlasnika = t.ImeVlasnika,
+                PrezimeVlasnika = t.PrezimeVlasnika,
+                UslugaId = t.UslugaId,
+                NazivUsluge = t.NazivUsluge,
+                ZaposleniId = t.ZaposleniId,
+                ImeZaposlenog = t.ImeZaposlenog,
+                PrezimeZaposlenog = t.PrezimeZaposlenog
+            }).ToList();
+
+            return View(model);
         }
 
         public async Task<IActionResult> Create()
         {
             await UcitajPodatke();
-            return View();
+
+            return View(new TerminViewModel
+            {
+                DatumVreme = DateTime.Now.AddDays(1),
+                Status = "Zakazan"
+            });
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Termin termin)
+        public async Task<IActionResult> Create(TerminViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                await UcitajPodatke(termin);
-                return View(termin);
+                await UcitajPodatke(model);
+                return View(model);
             }
 
+            var termin = new TerminDto
+            {
+                DatumVreme = model.DatumVreme,
+                Status = model.Status,
+                Napomena = model.Napomena,
+                LjubimacId = model.LjubimacId,
+                UslugaId = model.UslugaId,
+                ZaposleniId = model.ZaposleniId
+            };
+
             await _terminService.AddAsync(termin);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -56,24 +94,48 @@ namespace PetCare.Web.Controllers
             if (termin == null)
                 return NotFound();
 
-            await UcitajPodatke(termin);
-            return View(termin);
+            var model = new TerminViewModel
+            {
+                TerminId = termin.TerminId,
+                DatumVreme = termin.DatumVreme,
+                Status = termin.Status,
+                Napomena = termin.Napomena,
+                LjubimacId = termin.LjubimacId,
+                UslugaId = termin.UslugaId,
+                ZaposleniId = termin.ZaposleniId
+            };
+
+            await UcitajPodatke(model);
+
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Termin termin)
+        public async Task<IActionResult> Edit(int id, TerminViewModel model)
         {
-            if (id != termin.TerminId)
+            if (id != model.TerminId)
                 return NotFound();
 
             if (!ModelState.IsValid)
             {
-                await UcitajPodatke(termin);
-                return View(termin);
+                await UcitajPodatke(model);
+                return View(model);
             }
 
+            var termin = new TerminDto
+            {
+                TerminId = model.TerminId,
+                DatumVreme = model.DatumVreme,
+                Status = model.Status,
+                Napomena = model.Napomena,
+                LjubimacId = model.LjubimacId,
+                UslugaId = model.UslugaId,
+                ZaposleniId = model.ZaposleniId
+            };
+
             await _terminService.UpdateAsync(termin);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -84,7 +146,19 @@ namespace PetCare.Web.Controllers
             if (termin == null)
                 return NotFound();
 
-            return View(termin);
+            var model = new TerminViewModel
+            {
+                TerminId = termin.TerminId,
+                DatumVreme = termin.DatumVreme,
+                Status = termin.Status,
+                Napomena = termin.Napomena,
+                ImeLjubimca = termin.ImeLjubimca,
+                NazivUsluge = termin.NazivUsluge,
+                ImeZaposlenog = termin.ImeZaposlenog,
+                PrezimeZaposlenog = termin.PrezimeZaposlenog
+            };
+
+            return View(model);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -92,25 +166,15 @@ namespace PetCare.Web.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             await _terminService.DeleteAsync(id);
+
             return RedirectToAction(nameof(Index));
         }
 
-        private async Task UcitajPodatke(Termin? termin = null)
+        private async Task UcitajPodatke(TerminViewModel? termin = null)
         {
-            var ljubimci = await _context.Ljubimci
-                .OrderBy(l => l.Ime)
-                .ToListAsync();
-
-            var usluge = await _context.Usluge
-                .Where(u => u.Aktivna)
-                .OrderBy(u => u.Naziv)
-                .ToListAsync();
-
-            var zaposleni = await _context.Zaposleni
-                .Where(z => z.Aktivan)
-                .OrderBy(z => z.Prezime)
-                .ThenBy(z => z.Ime)
-                .ToListAsync();
+            var ljubimci = await _ljubimacService.GetAllAsync();
+            var usluge = await _uslugaService.GetAktivneAsync();
+            var zaposleni = await _zaposleniService.GetAktivniAsync();
 
             ViewBag.Ljubimci = new SelectList(
                 ljubimci, "LjubimacId", "Ime", termin?.LjubimacId);

@@ -1,4 +1,4 @@
-﻿@model List<PetCare.DAL.Entities.Termin>
+﻿@model List<PetCare.Web.ViewModels.TerminViewModel>
 
 @{
     ViewData["Title"] = "Moji termini";
@@ -32,13 +32,12 @@
                 {
                     <tr>
                         <td>@termin.DatumVreme.ToString("dd.MM.yyyy. HH:mm")</td>
-                        <td>@termin.Ljubimac?.Ime</td>
-                        <td>@termin.Usluga?.Naziv</td>
+                        <td>@termin.ImeLjubimca</td>
+                        <td>@termin.NazivUsluge</td>
                         <td>@termin.Status</td>
                         <td>@termin.Napomena</td>
                         <td>
-                            <form asp-action="PromeniStatus"
-                                  method="post">
+                            <form asp-action="PromeniStatus" method="post">
                                 @Html.AntiForgeryToken()
 
                                 <input type="hidden"
@@ -60,8 +59,7 @@
                                     </option>
                                 </select>
 
-                                <button type="submit"
-                                        class="btn btn-primary btn-sm">
+                                <button type="submit" class="btn btn-primary btn-sm">
                                     Sačuvaj
                                 </button>
                             </form>

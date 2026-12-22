@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
-using PetCare.DAL.Entities;
 using PetCare.Web.ViewModels;
 using System.Security.Claims;
 
@@ -211,7 +210,7 @@ namespace PetCare.Web.Controllers
                 return View(model);
             }
 
-            var termin = new Termin
+            var termin = new TerminDto
             {
                 DatumVreme = model.DatumVreme,
                 Status = "Zakazan",
@@ -244,7 +243,22 @@ namespace PetCare.Web.Controllers
             var termini = await _terminService
                 .GetByKlijentIdAsync(klijent.KlijentId);
 
-            return View(termini);
+            var model = termini.Select(t => new TerminViewModel
+            {
+                TerminId = t.TerminId,
+                DatumVreme = t.DatumVreme,
+                Status = t.Status,
+                Napomena = t.Napomena,
+                LjubimacId = t.LjubimacId,
+                ImeLjubimca = t.ImeLjubimca,
+                UslugaId = t.UslugaId,
+                NazivUsluge = t.NazivUsluge,
+                ZaposleniId = t.ZaposleniId,
+                ImeZaposlenog = t.ImeZaposlenog,
+                PrezimeZaposlenog = t.PrezimeZaposlenog
+            }).ToList();
+
+            return View(model);
         }
     }
 }

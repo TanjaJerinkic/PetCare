@@ -1,16 +1,16 @@
-﻿using PetCare.DAL.Entities;
+﻿using PetCare.BLL.DTOs;
 
 namespace PetCare.BLL.Interfaces
 {
     public interface ITerminService
     {
-        Task<List<Termin>> GetAllAsync();
-        Task<Termin?> GetByIdAsync(int id);
-        Task AddAsync(Termin termin);
-        Task UpdateAsync(Termin termin);
+        Task<List<TerminDto>> GetAllAsync();
+        Task<TerminDto?> GetByIdAsync(int id);
+        Task AddAsync(TerminDto termin);
+        Task UpdateAsync(TerminDto termin);
         Task DeleteAsync(int id);
 
-        Task<List<Termin>> GetByKlijentIdAsync(int klijentId);
-        Task<List<Termin>> GetByZaposleniIdAsync(int zaposleniId);
+        Task<List<TerminDto>> GetByKlijentIdAsync(int klijentId);
+        Task<List<TerminDto>> GetByZaposleniIdAsync(int zaposleniId);
     }
 }

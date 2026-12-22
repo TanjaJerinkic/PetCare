@@ -1,4 +1,4 @@
-﻿@model PetCare.DAL.Entities.Termin
+﻿@model PetCare.Web.ViewModels.TerminViewModel
 
 @{
     ViewData["Title"] = "Brisanje termina";
@@ -16,14 +16,14 @@
         <dd class="col-sm-9">@Model.DatumVreme.ToString("dd.MM.yyyy. HH:mm")</dd>
 
         <dt class="col-sm-3">Ljubimac:</dt>
-        <dd class="col-sm-9">@Model.Ljubimac?.Ime</dd>
+        <dd class="col-sm-9">@Model.ImeLjubimca</dd>
 
         <dt class="col-sm-3">Usluga:</dt>
-        <dd class="col-sm-9">@Model.Usluga?.Naziv</dd>
+        <dd class="col-sm-9">@Model.NazivUsluge</dd>
 
         <dt class="col-sm-3">Zaposleni:</dt>
         <dd class="col-sm-9">
-            @Model.Zaposleni?.Ime @Model.Zaposleni?.Prezime
+            @Model.ImeZaposlenog @Model.PrezimeZaposlenog
         </dd>
 
         <dt class="col-sm-3">Status:</dt>
