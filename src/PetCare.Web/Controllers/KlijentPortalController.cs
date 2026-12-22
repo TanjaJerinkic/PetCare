@@ -191,42 +191,6 @@ namespace PetCare.Web.Controllers
             if (klijent == null)
                 return NotFound("Podaci o klijentu nisu pronađeni.");
 
-            if (model.DatumVreme <= DateTime.Now)
-            {
-                ModelState.AddModelError(
-                    nameof(model.DatumVreme),
-                    "Termin mora biti zakazan u budućnosti.");
-            }
-
-            var ljubimci = await _ljubimacService
-                .GetByKlijentIdAsync(klijent.KlijentId);
-
-            if (!ljubimci.Any(l => l.LjubimacId == model.LjubimacId))
-            {
-                ModelState.AddModelError(
-                    nameof(model.LjubimacId),
-                    "Izabrani ljubimac nije povezan sa vašim nalogom.");
-            }
-
-            var usluga = await _uslugaService.GetByIdAsync(model.UslugaId);
-
-            if (usluga == null || !usluga.Aktivna)
-            {
-                ModelState.AddModelError(
-                    nameof(model.UslugaId),
-                    "Izabrana usluga nije dostupna.");
-            }
-
-            var zaposleni = await _zaposleniService
-                .GetByIdAsync(model.ZaposleniId);
-
-            if (zaposleni == null || !zaposleni.Aktivan)
-            {
-                ModelState.AddModelError(
-                    nameof(model.ZaposleniId),
-                    "Izabrani zaposleni nije dostupan.");
-            }
-
             if (!ModelState.IsValid)
             {
                 await PopuniListeAsync(klijent.KlijentId);
@@ -236,14 +200,21 @@ namespace PetCare.Web.Controllers
             var termin = new TerminDto
             {
                 DatumVreme = model.DatumVreme,
-                Status = "Zakazan",
                 Napomena = model.Napomena,
                 LjubimacId = model.LjubimacId,
                 UslugaId = model.UslugaId,
                 ZaposleniId = model.ZaposleniId
             };
 
-            await _terminService.AddAsync(termin);
+            var greska = await _terminService.ZakaziZaKlijentaAsync(
+                termin, klijent.KlijentId);
+
+            if (greska != null)
+            {
+                ModelState.AddModelError(string.Empty, greska);
+                await PopuniListeAsync(klijent.KlijentId);
+                return View(model);
+            }
 
             return RedirectToAction(nameof(MojiTermini));
         }

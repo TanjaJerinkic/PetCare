@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
@@ -92,6 +93,43 @@ namespace PetCare.BLL.Services
 
             _context.Termini.Add(noviTermin);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<string?> ZakaziZaKlijentaAsync(
+            TerminDto termin, int klijentId)
+        {
+            if (termin.DatumVreme <= DateTime.Now)
+                return "Termin mora biti zakazan za budući datum i vreme.";
+
+            var ljubimac = await _context.Ljubimci
+                .FirstOrDefaultAsync(l =>
+                    l.LjubimacId == termin.LjubimacId &&
+                    l.KlijentId == klijentId);
+
+            if (ljubimac == null)
+                return "Izabrani ljubimac ne pripada ovom klijentu.";
+
+            var usluga = await _context.Usluge
+                .FirstOrDefaultAsync(u =>
+                    u.UslugaId == termin.UslugaId &&
+                    u.Aktivna);
+
+            if (usluga == null)
+                return "Izabrana usluga nije dostupna.";
+
+            var zaposleni = await _context.Zaposleni
+                .FirstOrDefaultAsync(z =>
+                    z.ZaposleniId == termin.ZaposleniId &&
+                    z.Aktivan);
+
+            if (zaposleni == null)
+                return "Izabrani zaposleni nije dostupan.";
+
+            termin.Status = "Zakazan";
+
+            await AddAsync(termin);
+
+            return null;
         }
 
         public async Task UpdateAsync(TerminDto termin)
