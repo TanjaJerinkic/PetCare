@@ -1,7 +1,7 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Entities;
 using PetCare.Web.ViewModels;
@@ -28,22 +28,46 @@ namespace PetCare.Web.Controllers
         public async Task<IActionResult> Index()
         {
             var zaposleni = await _zaposleniService.GetAllAsync();
-            return View(zaposleni);
+
+            var model = zaposleni.Select(z => new ZaposleniViewModel
+            {
+                ZaposleniId = z.ZaposleniId,
+                Ime = z.Ime,
+                Prezime = z.Prezime,
+                Email = z.Email,
+                Telefon = z.Telefon,
+                Specijalnost = z.Specijalnost,
+                Aktivan = z.Aktivan,
+                ApplicationUserId = z.ApplicationUserId
+            }).ToList();
+
+            return View(model);
         }
 
         public IActionResult Create()
         {
-            return View();
+            return View(new ZaposleniViewModel());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Zaposleni zaposleni)
+        public async Task<IActionResult> Create(ZaposleniViewModel model)
         {
             if (!ModelState.IsValid)
-                return View(zaposleni);
+                return View(model);
+
+            var zaposleni = new ZaposleniDto
+            {
+                Ime = model.Ime,
+                Prezime = model.Prezime,
+                Email = model.Email,
+                Telefon = model.Telefon,
+                Specijalnost = model.Specijalnost,
+                Aktivan = model.Aktivan
+            };
 
             await _zaposleniService.AddAsync(zaposleni);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -54,20 +78,45 @@ namespace PetCare.Web.Controllers
             if (zaposleni == null)
                 return NotFound();
 
-            return View(zaposleni);
+            var model = new ZaposleniViewModel
+            {
+                ZaposleniId = zaposleni.ZaposleniId,
+                Ime = zaposleni.Ime,
+                Prezime = zaposleni.Prezime,
+                Email = zaposleni.Email,
+                Telefon = zaposleni.Telefon,
+                Specijalnost = zaposleni.Specijalnost,
+                Aktivan = zaposleni.Aktivan,
+                ApplicationUserId = zaposleni.ApplicationUserId
+            };
+
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Zaposleni zaposleni)
+        public async Task<IActionResult> Edit(int id, ZaposleniViewModel model)
         {
-            if (id != zaposleni.ZaposleniId)
+            if (id != model.ZaposleniId)
                 return NotFound();
 
             if (!ModelState.IsValid)
-                return View(zaposleni);
+                return View(model);
 
-            await _zaposleniService.UpdateAsync(zaposleni);
+            var postojeciZaposleni = await _zaposleniService.GetByIdAsync(id);
+
+            if (postojeciZaposleni == null)
+                return NotFound();
+
+            postojeciZaposleni.Ime = model.Ime;
+            postojeciZaposleni.Prezime = model.Prezime;
+            postojeciZaposleni.Email = model.Email;
+            postojeciZaposleni.Telefon = model.Telefon;
+            postojeciZaposleni.Specijalnost = model.Specijalnost;
+            postojeciZaposleni.Aktivan = model.Aktivan;
+
+            await _zaposleniService.UpdateAsync(postojeciZaposleni);
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -78,7 +127,19 @@ namespace PetCare.Web.Controllers
             if (zaposleni == null)
                 return NotFound();
 
-            return View(zaposleni);
+            var model = new ZaposleniViewModel
+            {
+                ZaposleniId = zaposleni.ZaposleniId,
+                Ime = zaposleni.Ime,
+                Prezime = zaposleni.Prezime,
+                Email = zaposleni.Email,
+                Telefon = zaposleni.Telefon,
+                Specijalnost = zaposleni.Specijalnost,
+                Aktivan = zaposleni.Aktivan,
+                ApplicationUserId = zaposleni.ApplicationUserId
+            };
+
+            return View(model);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -86,6 +147,7 @@ namespace PetCare.Web.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             await _zaposleniService.DeleteAsync(id);
+
             return RedirectToAction(nameof(Index));
         }
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PetCare.BLL.DTOs;
 using PetCare.BLL.Interfaces;
 using PetCare.DAL.Data;
 using PetCare.DAL.Entities;
@@ -14,31 +15,99 @@ namespace PetCare.BLL.Services
             _context = context;
         }
 
-        public async Task<List<Zaposleni>> GetAllAsync()
-        {
-            return await _context.Zaposleni.ToListAsync();
-        }
-
-        public async Task<Zaposleni?> GetByIdAsync(int id)
-        {
-            return await _context.Zaposleni.FindAsync(id);
-        }
-
-        public async Task<Zaposleni?> GetByApplicationUserIdAsync(string applicationUserId)
+        public async Task<List<ZaposleniDto>> GetAllAsync()
         {
             return await _context.Zaposleni
-                .FirstOrDefaultAsync(z => z.ApplicationUserId == applicationUserId);
+                .Select(z => new ZaposleniDto
+                {
+                    ZaposleniId = z.ZaposleniId,
+                    Ime = z.Ime,
+                    Prezime = z.Prezime,
+                    Email = z.Email,
+                    Telefon = z.Telefon,
+                    Specijalnost = z.Specijalnost,
+                    Aktivan = z.Aktivan,
+                    ApplicationUserId = z.ApplicationUserId
+                })
+                .ToListAsync();
         }
 
-        public async Task AddAsync(Zaposleni zaposleni)
+        public async Task<ZaposleniDto?> GetByIdAsync(int id)
         {
-            _context.Zaposleni.Add(zaposleni);
+            var zaposleni = await _context.Zaposleni.FindAsync(id);
+
+            if (zaposleni == null)
+                return null;
+
+            return new ZaposleniDto
+            {
+                ZaposleniId = zaposleni.ZaposleniId,
+                Ime = zaposleni.Ime,
+                Prezime = zaposleni.Prezime,
+                Email = zaposleni.Email,
+                Telefon = zaposleni.Telefon,
+                Specijalnost = zaposleni.Specijalnost,
+                Aktivan = zaposleni.Aktivan,
+                ApplicationUserId = zaposleni.ApplicationUserId
+            };
+        }
+
+        public async Task<ZaposleniDto?> GetByApplicationUserIdAsync(string applicationUserId)
+        {
+            var zaposleni = await _context.Zaposleni
+                .FirstOrDefaultAsync(z => z.ApplicationUserId == applicationUserId);
+
+            if (zaposleni == null)
+                return null;
+
+            return new ZaposleniDto
+            {
+                ZaposleniId = zaposleni.ZaposleniId,
+                Ime = zaposleni.Ime,
+                Prezime = zaposleni.Prezime,
+                Email = zaposleni.Email,
+                Telefon = zaposleni.Telefon,
+                Specijalnost = zaposleni.Specijalnost,
+                Aktivan = zaposleni.Aktivan,
+                ApplicationUserId = zaposleni.ApplicationUserId
+            };
+        }
+
+        public async Task AddAsync(ZaposleniDto zaposleni)
+        {
+            var noviZaposleni = new Zaposleni
+            {
+                Ime = zaposleni.Ime,
+                Prezime = zaposleni.Prezime,
+                Email = zaposleni.Email,
+                Telefon = zaposleni.Telefon,
+                Specijalnost = zaposleni.Specijalnost,
+                Aktivan = zaposleni.Aktivan,
+                ApplicationUserId = zaposleni.ApplicationUserId
+            };
+
+            _context.Zaposleni.Add(noviZaposleni);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateAsync(Zaposleni zaposleni)
+        public async Task UpdateAsync(ZaposleniDto zaposleni)
         {
-            _context.Zaposleni.Update(zaposleni);
+            var postojeciZaposleni = await _context.Zaposleni
+                .FindAsync(zaposleni.ZaposleniId);
+
+            if (postojeciZaposleni == null)
+                return;
+
+            postojeciZaposleni.Ime = zaposleni.Ime;
+            postojeciZaposleni.Prezime = zaposleni.Prezime;
+            postojeciZaposleni.Email = zaposleni.Email;
+            postojeciZaposleni.Telefon = zaposleni.Telefon;
+            postojeciZaposleni.Specijalnost = zaposleni.Specijalnost;
+            postojeciZaposleni.Aktivan = zaposleni.Aktivan;
+
+            if (zaposleni.ApplicationUserId != null)
+                postojeciZaposleni.ApplicationUserId = zaposleni.ApplicationUserId;
+
             await _context.SaveChangesAsync();
         }
 
@@ -53,10 +122,21 @@ namespace PetCare.BLL.Services
             }
         }
 
-        public async Task<List<Zaposleni>> GetAktivniAsync()
+        public async Task<List<ZaposleniDto>> GetAktivniAsync()
         {
             return await _context.Zaposleni
                 .Where(z => z.Aktivan)
+                .Select(z => new ZaposleniDto
+                {
+                    ZaposleniId = z.ZaposleniId,
+                    Ime = z.Ime,
+                    Prezime = z.Prezime,
+                    Email = z.Email,
+                    Telefon = z.Telefon,
+                    Specijalnost = z.Specijalnost,
+                    Aktivan = z.Aktivan,
+                    ApplicationUserId = z.ApplicationUserId
+                })
                 .ToListAsync();
         }
     }
